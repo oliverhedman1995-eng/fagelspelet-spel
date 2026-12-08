@@ -1,0 +1,5 @@
+{
+ "var": ["skog3d/lov_bjork_o"],
+ "host": ["skog3d/lov_bjork_o", "skog3d/lov_al_o", "skog3d/lov_salg_o", "skog3d/lov_ronn_o", "skog3d/lov_hagg_o", "karta/mark_skogsmark"],
+ "vinter": ["skog3d/lov_gran2_o", "skog3d/lov_tall_o", "karta/mark_skogsmark", "karta/mark_ang", "karta/mark_vatten"]
+}

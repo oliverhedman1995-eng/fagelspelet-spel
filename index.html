@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Fågelspelet – pappersdiorama</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap">
+<style>
+/* Pappersdioramat (N17): en värld, två kameror. Samma ljusa spelutseende som jaktprov.html. */
+:root{--ink:#2a2235;--panel:#fffdf6;--leaf:#4f9a55;--mute:#6c6478;--display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,sans-serif;color-scheme:light}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:#c9dccd;color:var(--ink);font-family:var(--body);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#bino{pointer-events:none}
+.pill{background:var(--panel);border:3px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);font-family:var(--display);font-weight:800}
+#card{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top,0px));padding:4px 12px 3px;z-index:5;min-width:96px;border-width:2px;border-radius:14px;box-shadow:0 2px 0 var(--ink);opacity:.94}
+#card small{display:inline-block;font-size:10px!important;background:var(--rc,var(--leaf));color:#fff;border-radius:9px;padding:0 9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+#card b{display:block;font-size:17px;line-height:1.15}#card span{font:500 12px var(--body);color:var(--mute)}
+#hint{position:fixed;left:10px;top:calc(90px + env(safe-area-inset-top,0px));max-width:calc(100% - 20px);z-index:5;background:rgba(42,34,53,.85);color:#fff;border-radius:16px;padding:3px 12px;font:800 13px var(--display);white-space:nowrap;pointer-events:none}
+#hint i{display:inline-block;font-style:normal;color:#f6c62b;margin-right:6px}
+#top{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:5;display:flex;gap:6px}
+button{font:800 16px var(--display);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#top button{padding:0;font-size:20px;min-height:44px;min-width:44px}
+button[aria-pressed=true]{background:#ffe08a}
+#panel{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:5;padding:4px 8px 8px;border-width:2px;border-radius:14px;max-width:560px;margin:0 auto}
+#msg{font:700 13px var(--body);min-height:0;margin:0 4px 4px}#msg:empty{display:none}
+.row{display:flex;gap:8px}.row button{flex:1;padding:4px 4px;min-height:44px;font-size:14px;white-space:nowrap}
+#zRow{margin-bottom:8px;align-items:center}
+input[type=range]{flex:1;min-width:0;height:44px;accent-color:var(--leaf);background:none;border:0;touch-action:manipulation}
+#zOut{font:800 15px var(--display);min-width:48px;text-align:right}
+#stars{font-size:18px;color:#e2a400;letter-spacing:2px;margin-left:8px}
+#stick{position:fixed;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:3px solid rgba(42,34,53,.5);background:rgba(255,253,246,.3);z-index:4;pointer-events:none}
+#knob{position:absolute;left:30px;top:30px;width:50px;height:50px;border-radius:50%;background:rgba(42,34,53,.6)}
+#dbg{position:fixed;right:8px;top:calc(110px + env(safe-area-inset-top,0px));z-index:9;background:rgba(0,0,0,.65);color:#fff;font:11px/1.4 monospace;padding:3px 7px;border-radius:6px;pointer-events:none;white-space:pre;text-align:right}
+#bSnap{position:fixed;right:14px;bottom:150px;z-index:6;width:64px;height:64px;border-radius:50%;padding:0;font-size:28px;display:grid;place-items:center}
+#flash{position:fixed;inset:0;background:#fff;z-index:7;pointer-events:none;opacity:0;transition:opacity .35s}
+.sheet{position:fixed;inset:0;z-index:15;background:var(--panel);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.sheet header{display:flex;align-items:center;gap:8px;margin-bottom:10px}.sheet h2{flex:1;margin:0;font:800 22px var(--display)}.sheet header button{padding:4px 14px;min-height:44px}
+#ovC{position:static;flex:1;min-height:0;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;box-sizing:border-box}
+#dexGrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start;touch-action:pan-y}
+#dexGrid button{padding:0;border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:#0d0b12;text-align:left}
+#dexGrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}#dexGrid span{display:block;background:var(--panel);padding:4px 8px;font:700 13px var(--body)}
+#dexGrid p{grid-column:1/-1;font:700 15px var(--body);color:var(--mute)}
+#bigImg{flex:1;min-height:0;width:100%;object-fit:contain;background:#0d0b12;border-radius:12px}
+#load{position:fixed;inset:0;z-index:20;background:#c9dccd;display:grid;place-items:center;font:800 20px var(--display)}
+</style>
+<canvas id="c"></canvas>
+<canvas id="bino" hidden></canvas>
+<div id="card" class="pill"><small id="rTag">Stora Tuvan</small><b id="sName">Spången</b><span id="sLat"></span></div>
+<div id="hint" hidden><i id="arrow">▲</i><span id="hintTxt"></span></div>
+<div id="top"><button id="bMap" class="pill" aria-label="Till kartan" title="Karta">🧭</button><button id="bOv" class="pill" aria-label="Översiktskarta över Tuvan" title="Tuvan">🗺</button><button id="bDex" class="pill" aria-label="Birddex" title="Birddex">🖼</button><button id="bGyro" class="pill" aria-pressed="false" aria-label="Gyro" title="Gyro" hidden>🧲</button><button id="bOm" class="pill" aria-label="Om spelet, integritet och feedback" title="Om">ⓘ</button></div>
+<div id="stick" hidden><div id="knob"></div></div>
+<div id="panel" class="pill">
+  <div id="msg"></div>
+  <label id="zRow" class="row" for="z" hidden><input id="z" type="range" step=".1"><output id="zOut"></output><span id="stars"></span></label>
+  <div id="rowMap" class="row"><button id="bIn" class="pill">🌲 In i skogen</button><button id="bRun" class="pill" aria-pressed="false">🏃 Spring</button><button id="bSas" class="pill" aria-label="Byt årstid">Årstid</button></div>
+  <div id="rowHunt" class="row" hidden><button id="bGo" class="pill">▶ Gå</button><button id="bSneak" class="pill" aria-pressed="false">Smyg</button><button id="bKik" class="pill" aria-pressed="false">Kikare</button><button id="bTid" class="pill" aria-label="Byt tid på dygnet" hidden>Morgon</button></div>
+</div>
+<button id="bSnap" class="pill" aria-label="Ta bild" title="Ta bild (P)" hidden>📷</button>
+<div id="flash"></div>
+<section id="ov" class="sheet" hidden aria-label="Karta över Stora Tuvan"><header><h2>Stora Tuvan</h2><button id="ovX" class="pill">Stäng</button></header><canvas id="ovC" role="img" aria-label="Kartan över Stora Tuvan med spången, hängbron och var du står"></canvas></section>
+<section id="dex" class="sheet" hidden aria-label="Birddex"><header><h2 id="dexH">Birddex</h2><button id="dexX" class="pill">Stäng</button></header><div id="dexGrid"></div></section>
+<section id="dexBig" class="sheet" hidden aria-label="Bild i Birddex"><header><h2 id="bigH"></h2><button id="bigX" class="pill">Tillbaka</button></header><img id="bigImg" alt=""><div class="row" style="margin-top:10px"><button id="bigSave" class="pill">Spara till telefonen</button><button id="bigDel" class="pill">Ta bort</button></div></section>
+<script type="module" src="js/om.js"></script>
+<script type="module" src="js/start.js"></script>
+<div id="load">Laddar Stora Tuvan …</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="module">
+// =====================================================================
+//  Pappersdiorama (N17), hela leden 1 317 m (?smak = ~150 m av avsnitt 4). EN scen, TVÅ kameror:
+//  kartkameran snett ovanifrån (N1/N2/N6) och jaktkameran i ögonhöjd (N7, styrning enligt demo v2).
+//  Plantering: js/varld.js. Utklipp, sittplatser, siktkontroll, styrlogik: js/diorama.js. Fåglar: js/fagel.js.
+//  Jaktläget ritar skogen i äkta 3D (js/skog3d.js, Oliver 2026-12-07); kartan ritas med utklippen. ?2d = utklippen även i jaktläget.
+// =====================================================================
+import { buildGrid } from './js/rutnat.js';
+import { stepPlayer, zoomTo, wheelRaw, nextDpr, VIEW_W } from './js/karta.js';
+import { GAIT, gait } from './js/jakt.js';
+import { makeWorld, SMAK, DECK, EYE, deckAt, bridgeU } from './js/varld.js';
+import { addPhoto, allPhotos, delPhoto, persist } from './js/birddex.js';
+import { loadLib, placeholderJson, createDiorama, buildGround, buildSpang, buildBridge, buildPlatser, SWAY, buildSky, groundTone, basis, mapScale, dress, fallPath, fallPlan, fallK, MAP_EL, FOG_COL, FOG_D, stepWalk, spring, pinchZoom, coast, ZOOM_DEF, ZOOM_MIN, ZOOM_MAX } from './js/diorama.js';
+import { createBirds, planSlots, SASONGER, SASONGNAMN, sasongNu } from './js/fagel.js';
+import { SPECIES } from './js/jakt.js';
+import { createFagelbok } from './js/fagelbok.js';
+import { skapaMeny, lasLage } from './js/meny.js';
+import { skapaSamling } from './js/menyvy.js';
+import { skapaArter } from './js/arter_vy.js';
+import { skapaTutorial } from './js/tutorial.js';
+import { createSkog, TIDER, TIDNAMN, FRI } from './js/skog3d.js';
+
+const V = THREE.Vector3, $ = id => document.getElementById(id), QS = new URLSearchParams(location.search);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => { x = clamp(x); return x * x * (3 - 2 * x) }, lerp = (a, b, k) => a + (b - a) * k, wrapA = a => Math.atan2(Math.sin(a), Math.cos(a)), pickA = a => a[Math.floor(Math.random() * a.length)];
+const DEBUG = QS.has('debug') || location.hash === '#debug', FILM = QS.has('film'), MAP_FOV = 22, FALL_T = 1.0, S3 = !QS.has('2d'); // S3 = 3D-skog i jaktläget
+const lget = (k, d) => { try { return localStorage.getItem(k) ?? d } catch (e) { return d } }, TID = TIDER.includes(lget('fagel_tid')) ? lget('fagel_tid') : 'morgon';
+const SAS_VAL = SASONGER.includes(lget('fagel_sasong')) ? lget('fagel_sasong') : null, SASONG = SAS_VAL || sasongNu(); // null = följer verklig årstid (standard tills Oliver bestämt)
+// ponytail: en ratt för kikarsiktet – 1 = bilden följer fingret exakt, högre = snabbare svep
+const LOOK_K = 1.8;
+
+// ---------------- renderer, scen, två kameror ----------------
+const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: S3 ? !QS.has('noaa') : QS.has('aa'), powerPreference: 'high-performance' }); // 3D-skogens löv har mjuka kanter via MSAA (alphaToCoverage, ?noaa stänger av). Utklippen (?2d): ingen MSAA, den kostade 3–5× i fyllnad (?aa för jämförelse)
+const dprMax = Math.min(devicePixelRatio || 1, 2), dprMin = Math.min(1.5, dprMax), dq = { dpr: dprMax, bad: 0, good: 0 }; renderer.setPixelRatio(dprMax); // dynamisk 1,5–2 (N16)
+const scene = new THREE.Scene(); scene.background = new THREE.Color(FOG_COL); scene.fog = new THREE.FogExp2(FOG_COL, 0);
+const camMap = new THREE.PerspectiveCamera(MAP_FOV, 1, 1, 700), camEye = new THREE.PerspectiveCamera(68, 1, .05, 500), camFall = new THREE.PerspectiveCamera(68, 1, .05, 700);
+for (const c of [camMap, camEye, camFall]) c.rotation.order = 'YXZ';
+let cur = camMap, k = 1;                         // kameran som ritar den här bildrutan; k: 1 = karta, 0 = ögonhöjd
+let mode = 'map', fall = null;                   // fall = { t, dur, to } under övergången (N7)
+
+// ---------------- spelare ----------------
+const lim = QS.has('smak') ? SMAK : null;        // hela leden är standard (N17); ?smak = bara smakprovets ~150 m, samma kod
+const mp = { p: 0, s: 0, lat: 0, vs: 0, vl: 0, goal: null, speed: 0 };       // kartan (stepPlayer, N6)
+const hw = { s: 0, v: 0, dir: 1, on: false, sneak: false, goal: null, ph: 0, gait: GAIT.walk, step: 0 }; // jaktläget (stepWalk)
+const look = { yaw: 0, pitch: 0, vy: 0, vp: 0, t: 0 }, zoom = { x: 1, v: 0 }; let kik = false, zSel = ZOOM_DEF, aim = null, target = null, starsNow = 0, dof = 0, focus = 12;
+const view = { w: VIEW_W, raw: VIEW_W }, lead = { x: 0, z: 0 }, G = { phase: 0, row: 0, flip: 1 };
+let grid, route, world, lib, dio, birds, gubbe, bok, skog = null, pano = null, spangM = null, platsM = null, fiskeplats = null, TUVAN, A = 0, B = 1317, SLOTS = [];
+const br = { amp: 0, ph: 0 };                   // hängbrons gungning (SWAY.value = amp·sin ph)
+
+// ---------------- ljud: Web Audio, låses upp vid första tryck (iOS Safari) ----------------
+const AC = window.AudioContext || window.webkitAudioContext, ac = AC && !FILM ? new AC() : null, BUF = {};
+let ljudAv = lget('fagel_ljud') === '0'; // Ljud av/på (menyn)
+const unlockAudio = () => { if (ac && !ljudAv && ac.state !== 'running') ac.resume().then(ambient).catch(() => { }) };
+for (const ev of ['pointerdown', 'touchend', 'keydown']) addEventListener(ev, unlockAudio, true);
+function abuf(url) { if (!ac) return null; const b = BUF[url]; if (b === undefined) { BUF[url] = null; fetch(url).then(r => r.arrayBuffer()).then(a => new Promise((ok, no) => ac.decodeAudioData(a, ok, no))).then(x => { BUF[url] = x; if (url === AMB) ambient() }).catch(() => console.warn('ljud saknas: ' + url)) } return b || null }
+function play(url, gain = 1, pan = 0, loop = false) { const b = abuf(url); if (!b || ac.state !== 'running') return 0; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = loop; g.gain.value = gain; s.connect(g);
+  if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); p.connect(ac.destination) } else g.connect(ac.destination); s.start(); return b.duration }
+// fågelljud: starkare nära, tystare längre bort, panoreras efter var fågeln är (N11)
+function sfx(url, pos, vol, range) { const lp = mode === 'hunt' ? camEye.position : gubbe.position, d = lp.distanceTo(pos); if (d > range) return 0; let pan = 0;
+  if (mode === 'hunt') { const rel = wrapA(Math.atan2(-(pos.x - lp.x), -(pos.z - lp.z)) - look.yaw); pan = -Math.sin(rel) * .8 }
+  return play(url, vol * Math.min(1, 4 / (d + 1)) * clamp((range - d) / (range * .3)), pan) }
+const VAR = ['', '_v2', '_v3'], STEP = { spang: [1, 2, 3, 4].flatMap(i => VAR.map(v => `assets/ljud/sfx/steg_spang_${i}${v}.mp3`)), smyg: [1, 2].flatMap(i => VAR.map(v => `assets/ljud/sfx/steg_spang_smyg_${i}${v}.mp3`)) };
+const AMB = 'assets/ljud/sfx/miljo_lovskog_loop.mp3'; let ambOn = false; function ambient() { if (!ambOn && play(AMB, .22, 0, true)) ambOn = true }
+[...STEP.spang, ...STEP.smyg, AMB].forEach(abuf);
+
+// ---------------- HUD ----------------
+const msg = $('msg'); let holdUntil = 0; const say = (t, hold) => { if (msg.textContent !== t) msg.textContent = t; if (hold) holdUntil = performance.now() + hold };
+function hud() { $('rowMap').hidden = mode !== 'map'; $('rowHunt').hidden = mode !== 'hunt'; $('zRow').hidden = !(mode === 'hunt' && kik); $('bino').hidden = !(mode === 'hunt' && kik && !fall); $('bGyro').hidden = mode !== 'hunt'; $('bMap').hidden = mode !== 'hunt'; $('bOv').hidden = mode !== 'map'; $('bSnap').hidden = mode !== 'hunt' || !!fall;
+  $('bGo').textContent = hw.on || hw.goal != null ? '⏸ Stanna' : '▶ Gå'; $('bSneak').setAttribute('aria-pressed', hw.sneak); $('bKik').setAttribute('aria-pressed', kik);
+  $('z').value = zSel; $('zOut').textContent = zSel.toFixed(1).replace('.', ',') + '×';
+  if (mode === 'hunt') $('bSnap').style.bottom = innerHeight - $('panel').getBoundingClientRect().top + 14 + 'px' } // kameraknappen ovanför panelen, som växer med zoomraden
+function setKik(on) { kik = on; if (on) play('assets/ljud/sfx/ui_kikare_hojs.mp3', .4); else { target = null; $('stars').textContent = '' } hud() }
+function drawBino() { const bino = $('bino'), w = innerWidth, h = innerHeight, dpr = Math.min(devicePixelRatio, 2); bino.width = w * dpr; bino.height = h * dpr; binoPaint(bino.getContext('2d'), w, h, dpr) }
+// kikarbilden: två runda öppningar med mjuk vinjett (ljuset faller av mot kanten), ritas en gång per fönsterstorlek
+function binoPaint(g, w, h, dpr) { g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0d0b12'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-out';
+  const r = Math.min(w * .31, h * .4), cy = h * .42; for (const cx of [w / 2 - r * .62, w / 2 + r * .62]) { const rg = g.createRadialGradient(cx, cy, r * .5, cx, cy, r); for (const [p, a] of [[0, 1], [.5, .9], [.8, .6], [.94, .22], [1, 0]]) rg.addColorStop(p, `rgba(0,0,0,${a})`); g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill() } g.restore() }
+
+// ---------------- lägen och övergång (N7: kameran sänks ner bakom gubben över spången och in i hans ögon, fallPath) ----------------
+function enterHunt() { if (mode === 'hunt' || fall) return; hw.s = mp.s; hw.v = 0; hw.on = false; hw.goal = null; mp.goal = null; mp.vs = mp.vl = 0;
+  const tg = route.tangent(hw.s); hw.dir = G.dirS || 1; look.yaw = Math.atan2(-tg.tx * hw.dir, -tg.tz * hw.dir); look.pitch = -.05; look.vy = look.vp = 0;
+  // N10: vänd mot närmaste fågel som syns härifrån (inom 30 m), annars närmaste inom 20 m
+  const pp = route.pos(hw.s, mp.lat), ep = new V(pp.x, DECK + EYE, pp.z); let nb = null, nd = 20, sb = null, sd = 30; for (const b of birds.birds) { if (b.state === 'gone' || b.pending) continue; const d = Math.hypot(b.pos.x - pp.x, b.pos.z - pp.z); if (d < nd) { nd = d; nb = b } if (d < sd && b.seen(ep, 0) >= .4) { sd = d; sb = b } } nb = sb || nb;
+  if (nb) { const d = nb.center().sub(new V(pp.x, DECK + EYE, pp.z)); look.yaw = Math.atan2(-d.x, -d.z); look.pitch = clamp(Math.atan2(d.y, Math.hypot(d.x, d.z)), -.5, .7) }
+  mode = 'hunt'; fall = { t: 0, dur: FALL_T, to: 0 }; zoom.x = 1; zoom.v = 0; kik = false; if (dq.dpr > dprMin) { dq.dpr = dprMin; renderer.setPixelRatio(dprMin); resize() } hud() }
+function enterMap() { if (mode === 'map' || fall) return; mp.s = hw.s; mp.vs = mp.vl = 0; hw.on = false; hw.goal = null; hw.v = 0; setKik(false); mode = 'map'; fall = { t: 0, dur: .6, to: 1 }; hud() }
+const eyeBase = () => { const p = route.pos(hw.s, mp.lat); return new V(p.x, deckAt(route, hw.s, SWAY.value) + EYE, p.z) }; // på hängbron: däckets båge och gungning
+
+// ---------------- pekstyrning ----------------
+const pointers = new Map(), downs = new Map(), rc = new THREE.Raycaster(); let lookId = null, lookP = null, stickId = null, stickO = null, stickV = { x: 0, y: 0 }, pinch = null, lastTap = { t: 0 };
+const ray = (sx, sy) => { rc.setFromCamera(new THREE.Vector2(sx / innerWidth * 2 - 1, -(sy / innerHeight) * 2 + 1), cur); return rc.ray };
+// tryck på spången: punkten där siktlinjen träffar spångens plan, om den ligger på spången
+function spangAt(sx, sy) { const r = ray(sx, sy); if (r.direction.y > -.02) return null; const t = (deckAt(route, mode === 'map' ? mp.s : hw.s) - r.origin.y) / r.direction.y, x = r.origin.x + r.direction.x * t, z = r.origin.z + r.direction.z * t, n = route.nearest(x, z); return n.d < 1.1 && (mode === 'map' || t < 70) ? clamp(n.s, A, B) : null }
+function aimAt(sx, sy) { const d = ray(sx, sy).direction; // siktar dit man tryckte, aldrig automatiskt mot en fågel (Oliver 2026-12-07)
+  if (!kik) setKik(true); aim = { y: Math.atan2(-d.x, -d.z), p: Math.asin(clamp(d.y, -1, 1)), t: .45 }; look.vy = look.vp = 0 }
+canvas.addEventListener('pointerdown', e => { try { canvas.setPointerCapture(e.pointerId) } catch (_) { } pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); downs.set(e.pointerId, { t: performance.now(), x: e.clientX, y: e.clientY });
+  if (pointers.size >= 2) { const a = [...pointers.values()]; pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), z: zSel, w: view.w }; lookId = null; stickEnd(); return }
+  if (mode === 'map') { stickId = e.pointerId; stickO = { x: e.clientX, y: e.clientY } } else if (lookId === null) { lookId = e.pointerId; lookP = { x: e.clientX, y: e.clientY }; look.vy = look.vp = 0; look.t = performance.now() } });
+function stickEnd() { stickId = null; $('stick').hidden = true; stickV = { x: 0, y: 0 } }
+canvas.addEventListener('pointermove', e => { if (!pointers.has(e.pointerId)) return; pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch && pointers.size >= 2) { const a = [...pointers.values()], r = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) / pinch.d;
+    if (mode === 'map') { const z = zoomTo(view, pinch.w / r); if (z) { pinch = null; z === 'in' ? enterHunt() : openOv() } } else if (kik) { zSel = pinchZoom(pinch.z, r); hud() } else if (r < .6) { pinch = null; enterMap() } return }
+  if (e.pointerId === stickId && mode === 'map') { let dx = e.clientX - stickO.x, dy = e.clientY - stickO.y; const l = Math.hypot(dx, dy), mx = 55; if (l < 10 && $('stick').hidden) return; if (l > mx) { dx *= mx / l; dy *= mx / l }
+    const st = $('stick'); if (st.hidden) { st.hidden = false; st.style.left = stickO.x + 'px'; st.style.top = stickO.y + 'px' } $('knob').style.transform = `translate(${dx}px,${dy}px)`; stickV = { x: dx / mx, y: dy / mx }; return }
+  if (e.pointerId === lookId && mode === 'hunt') { const kk = kik ? LOOK_K * camEye.fov * Math.PI / 180 / innerHeight : .0045 / zoom.x, dy_ = (e.clientX - lookP.x) * kk, dp = (e.clientY - lookP.y) * kk, now = performance.now(), dt = Math.max(.004, (now - look.t) / 1000);
+    look.yaw += dy_; look.pitch = clamp(look.pitch + dp, -.7, 1.3); look.vy = lerp(look.vy, dy_ / dt, .5); look.vp = lerp(look.vp, dp / dt, .5); look.t = now; lookP = { x: e.clientX, y: e.clientY }; aim = null } });
+function tap(e) { const s = downs.get(e.pointerId); downs.delete(e.pointerId); if (!s || fall) return; const now = performance.now(); if (now - s.t > 300 || Math.hypot(e.clientX - s.x, e.clientY - s.y) > 10) return;
+  const dbl = now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40; lastTap = dbl ? { t: 0 } : { t: now, x: e.clientX, y: e.clientY };
+  if (mode === 'hunt' && dbl) { hw.goal = null; aimAt(e.clientX, e.clientY); hud(); return }       // dubbeltryck siktar dit
+  const gs = spangAt(e.clientX, e.clientY); if (gs == null) return;
+  if (mode === 'map') mp.goal = { p: 0, s: gs }; else { hw.goal = gs; hud() } }                      // tryck på spången: gå dit och stanna där
+function up(e) { tap(e); pointers.delete(e.pointerId); if (e.pointerId === stickId) stickEnd(); if (e.pointerId === lookId) { lookId = null; if (performance.now() - look.t > 80) look.vy = look.vp = 0 } if (pointers.size < 2) pinch = null }
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('wheel', e => { e.preventDefault(); if (fall) return;
+  if (mode === 'map') { const z = zoomTo(view, wheelRaw(view, e.deltaY)); if (z === 'in') enterHunt(); else if (z === 'out') { view.raw = view.w; openOv() } } else if (kik) { zSel = pinchZoom(zSel, Math.exp(-e.deltaY * .002)); hud() } else if (e.deltaY > 40) enterMap() }, { passive: false });
+const keys = {}; addEventListener('keydown', e => { const key = e.key.toLowerCase(); if (keys[key]) return; keys[key] = true; if (fall) return;
+  if (key === 'm') mode === 'map' ? enterHunt() : enterMap();
+  if (key === 'p' && mode === 'hunt') $('bSnap').click();
+  if (mode !== 'hunt') return;
+  if (key === ' ') { setKik(!kik); e.preventDefault() } if (key === 'w' || key === 'arrowup') $('bGo').click(); if (key === 's' || key === 'arrowdown') { hw.on = false; hw.goal = null; hud() } if (key === 'c' || key === 'shift') $('bSneak').click();
+  if ('235'.includes(key) && kik) { zSel = +key; hud() } });
+addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+$('bIn').onclick = enterHunt; $('bRun').onclick = e => { mp.run = !mp.run; e.currentTarget.setAttribute('aria-pressed', mp.run) }; $('bMap').onclick = enterMap;
+// Gå/Stanna: man går själv längs spången, åt det håll man tittar när man trycker
+$('bGo').onclick = () => { if (hw.on || hw.goal != null) { hw.on = false; hw.goal = null } else { const tg = route.tangent(hw.s), f = -Math.sin(look.yaw) * tg.tx - Math.cos(look.yaw) * tg.tz; hw.dir = f >= 0 ? 1 : -1; hw.on = true } hud() };
+$('bSneak').onclick = () => { hw.sneak = !hw.sneak; hud() }; $('bKik').onclick = () => setKik(!kik);
+// Tid på dygnet: solens läge är inbakat i skogens ljus och skuggor, så spelet laddas om på samma plats i jaktläget
+$('bTid').hidden = !S3; $('bTid').textContent = TIDNAMN[TID];
+// tappar telefonen grafikminnet laddas sidan om på samma plats i stället för att stå svart
+renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); try { if (Date.now() - (+sessionStorage.getItem('fagel_tappad') || 0) < 60000) return; sessionStorage.setItem('fagel_tappad', Date.now()); // högst en omladdning per minut
+  sessionStorage.setItem('fagel_ater', JSON.stringify({ s: mode === 'hunt' ? hw.s : mp.s, yaw: look.yaw })) } catch (e) { } location.reload() });
+$('bSas').textContent = SAS_VAL ? SASONGNAMN[SASONG] : `${SASONGNAMN[SASONG]} (nu)`;
+$('bSas').onclick = () => { const i = SAS_VAL ? SASONGER.indexOf(SAS_VAL) + 1 : 0; try { if (i < 4) localStorage.setItem('fagel_sasong', SASONGER[i]); else localStorage.removeItem('fagel_sasong') } catch (e) { } location.reload() }; // (nu) → Vår → Sommar → Höst → Vinter → (nu)
+$('bTid').onclick = () => { try { localStorage.setItem('fagel_tid', TIDER[(TIDER.indexOf(TID) + 1) % 3]); sessionStorage.setItem('fagel_ater', JSON.stringify({ s: hw.s, yaw: look.yaw })) } catch (e) { } location.reload() };
+Object.assign($('z'), { min: ZOOM_MIN, max: ZOOM_MAX, value: ZOOM_DEF });
+$('z').oninput = () => { zSel = +$('z').value; $('zOut').textContent = zSel.toFixed(1).replace('.', ',') + '×' };
+// gyro (tillval): iOS kräver requestPermission efter ett tryck. Enhetens riktning → blickriktning, läggs på som skillnad så att dra-för-att-titta fungerar samtidigt
+let gyro = null; const gq = new THREE.Quaternion(), ge = new THREE.Euler(), gq1 = new THREE.Quaternion(-Math.SQRT1_2, 0, 0, Math.SQRT1_2), gq0 = new THREE.Quaternion(), gf = new V();
+function onGyro(e) { if (e.alpha == null || mode !== 'hunt' || fall) { if (gyro) gyro.y = null; return } const R = Math.PI / 180, o = (screen.orientation?.angle ?? window.orientation ?? 0) * R;
+  ge.set(e.beta * R, e.alpha * R, -e.gamma * R, 'YXZ'); gq.setFromEuler(ge).multiply(gq1).multiply(gq0.setFromAxisAngle(gf.set(0, 0, 1), -o)); gf.set(0, 0, -1).applyQuaternion(gq);
+  const y = Math.atan2(-gf.x, -gf.z), p = Math.asin(clamp(gf.y, -1, 1)); if (gyro.y != null) { look.yaw += wrapA(y - gyro.y); look.pitch = clamp(look.pitch + p - gyro.p, -.7, 1.3) } gyro.y = y; gyro.p = p }
+$('bGyro').onclick = async () => { if (gyro) { removeEventListener('deviceorientation', onGyro); gyro = null } else { try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission && await DeviceOrientationEvent.requestPermission() !== 'granted') throw 0; gyro = { y: null, p: 0 }; addEventListener('deviceorientation', onGyro) } catch (e) { say('Gyrot fick inte lov – dra för att titta i stället.', 3000) } } $('bGyro').setAttribute('aria-pressed', !!gyro) };
+
+// ---------------- gubben: samma utklippsteknik, vänds mot kameran ----------------
+function makeGubbe(tex) { const g = new THREE.PlaneGeometry(1, 1); g.translate(0, .5 - 4 / 128, 0); tex.repeat.set(1 / 8, 1 / 3);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex, alphaTest: .5, side: THREE.DoubleSide, fog: false })); m.matrixAutoUpdate = false; m.frustumCulled = false; scene.add(m); return m }
+const GB = {}, GM = new THREE.Matrix4();
+function poseGubbe(t) { const sg = mode === 'map' ? mp.s : hw.s, p = route.pos(sg, mp.lat), y = deckAt(route, sg, SWAY.value), b = basis(p.x, p.z, cur.position, k, GB), S = 1.75 * 128 / 116 * lerp(1, mapScale(1.75), k);
+  gubbe.position.set(p.x, y, p.z); gubbe.visible = k > .5;
+  const moving = mp.speed > .15, col = moving ? Math.floor(G.phase * 6) % 6 : 6 + Math.floor(t * 2) % 2, row = fall && fall.to === 0 ? 2 : G.row; gubbe.material.map.offset.set(col / 8, 1 - (row + 1) / 3);
+  GM.makeBasis(new V(b.rx * S * G.flip, 0, b.rz * S * G.flip), new V(0, b.uy * S, 0), new V(b.fx, 0, b.fz)).setPosition(p.x, y, p.z); gubbe.matrix.copy(GM); gubbe.matrixWorld.copy(GM) }
+
+// ---------------- kikare, mål, stjärnor ----------------
+let seenT = 0, seenV = 1;
+function huntHud(dt) { const fw = new V(); camEye.getWorldDirection(fw); let best = null, bestA = 1e9, nearest = null;
+  for (const b of birds.birds) { if (b.state === 'gone' || b.pending || !b.shown) continue; if (!nearest || b.dist < nearest.dist) nearest = b; const a = fw.angleTo(b.center().sub(camEye.position).normalize()); if (a < bestA) { bestA = a; best = b } }
+  const was = target; target = null; starsNow = 0;
+  if (kik && best && bestA < THREE.MathUtils.degToRad(camEye.fov * .45)) { target = best; if (was !== best || (seenT -= dt) < 0) { seenT = .15; seenV = best.seen() }
+    const q = zoom.x * (best.flying ? best.sp.span * .5 : best.sp.h) / (best.dist * .22); starsNow = seenV < .2 ? 0 : Math.min(q < .45 ? 1 : q < .8 ? 2 : 3, seenV < .6 ? 2 : 3) }
+  $('stars').textContent = kik && target ? (starsNow ? '★'.repeat(starsNow) + '☆'.repeat(3 - starsNow) : '–') : '';
+  $('rTag').textContent = target ? target.sp.rar : 'Stora Tuvan'; $('sName').textContent = target ? target.sp.name : 'Spången'; $('sLat').textContent = target ? target.sp.lat : `${Math.round(hw.s)} / ${Math.round(route.L)} m`;
+  if (performance.now() > holdUntil) {
+    if (target) say(seenV < .2 ? 'Skymd av löv – vänta tills den flyttar sig, eller gå en bit.' : seenV < .6 ? `${target.sp.name}, halvt dold bland löven.` : target.nerv ? 'Misstänksam … rör dig långsamt.' : `${target.sp.name}! Zooma eller smyg närmare.`);
+    else if (kik) say('Dubbeltryck på en fågel. Reglaget zoomar.');
+    else if (nearest && nearest.dist < 35) say(`Du hör ${nearest.sp.name.toLowerCase()} ${Math.round(nearest.dist)} m bort.`);
+    else say('Tryck ▶ Gå, eller tryck på spången där du vill stanna.') }
+  hintTo(nearest, camEye.position, look.yaw) }
+function hintTo(b, from, yaw) { $('hint').hidden = !b; if (!b) return; const d = b.pos.clone().sub(from), rel = wrapA(Math.atan2(-d.x, -d.z) - yaw); $('arrow').style.transform = `rotate(${-rel}rad)`; $('hintTxt').textContent = `${b.sp.name} – ${Math.round(Math.hypot(d.x, d.z))} m` }
+
+// ---------------- ta bild → Birddex (lokalt bildarkiv på telefonen, js/birddex.js) ----------------
+let snapReq = false;
+$('bSnap').onclick = () => { if (mode !== 'hunt' || fall) return; snapReq = true; play('assets/ljud/sfx/ui_slutarklick.mp3', .6);
+  const f = $('flash'); f.style.transition = 'none'; f.style.opacity = .8; requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transition = ''; f.style.opacity = 0 })) };
+function snap() { // bilden av det man ser (med kikarens ram), högst 1600 px, och en rad med art, stjärnor, plats och datum
+  const src = renderer.domElement, k = src.width / innerWidth; let [x, y, cw, ch] = [0, 0, innerWidth, innerHeight];
+  if (kik) { const r = Math.min(innerWidth * .31, innerHeight * .4), cy = innerHeight * .42, hx = Math.min(innerWidth / 2, r * 1.66); [x, y, cw, ch] = [innerWidth / 2 - hx, Math.max(0, cy - r * 1.04), hx * 2, Math.min(innerHeight, r * 2.08)] } // bara kikarens två linser, utan svart runt
+  const sc = Math.min(1, 1600 / (Math.max(cw, ch) * k)), w = Math.round(cw * k * sc), h = Math.round(ch * k * sc), bar = Math.round(Math.max(36, Math.min(h, w) * .09));
+  const c = document.createElement('canvas'); c.width = w; c.height = h + bar; const g = c.getContext('2d'); g.drawImage(src, x * k, y * k, cw * k, ch * k, 0, 0, w, h);
+  if (kik) { const bi = $('bino'), kb = bi.width / innerWidth; g.drawImage(bi, x * kb, y * kb, cw * kb, ch * kb, 0, 0, w, h) }
+  const sp = kik && target && seenV >= .2 ? target.sp : null, stj = sp ? starsNow : 0, now = new Date();
+  const cap = `${sp ? sp.name + (stj ? ' ' + '★'.repeat(stj) : '') : 'Spången'} · Stora Tuvan · ${now.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short', year: 'numeric' })}`, font = px => `800 ${px}px "Baloo 2", system-ui, sans-serif`;
+  g.fillStyle = '#fffdf6'; g.fillRect(0, h, w, bar); g.fillStyle = '#2a2235'; g.textBaseline = 'middle'; let fs = Math.round(bar * .45); g.font = font(fs);
+  const tw = g.measureText(cap).width; if (tw > w - bar * .8) g.font = font(Math.floor(fs * (w - bar * .8) / tw)); g.fillText(cap, bar * .4, h + bar / 2); // texten krymps så att den alltid får plats
+  if (sp && stj && window._dio?.bok?.fynd) { const k = Math.min(1, 480 / w), m = document.createElement('canvas'); m.width = Math.round(w * k); m.height = Math.round(h * k); m.getContext('2d').drawImage(c, 0, 0, w, h, 0, 0, m.width, m.height); try { window._dio.bok.fynd(sp.id, stj, m.toDataURL('image/jpeg', .8)) } catch (e) { console.warn(e) } } // fågelboken (N15): bästa bilden per art
+  c.toBlob(blob => { if (!blob) { say('Bilden gick inte att spara.', 3000); return }
+    addPhoto({ t: now.getTime(), art: sp?.id ?? null, namn: sp?.name ?? 'Spången', lat: sp?.lat ?? '', stj, s: Math.round(hw.s), blob })
+      .then(() => { persist(); say(sp ? `${sp.name} sparad i Birddex${stj ? ' ' + '★'.repeat(stj) : ''}.` : 'Bilden är sparad i Birddex.', 2500) })
+      .catch(e => { console.warn(e); say('Kunde inte spara i Birddex – lagringen är full eller avstängd (privat surfning).', 4000) }) }, 'image/jpeg', .88) }
+let dexUrls = [], big = null;
+const starTxt = n => n ? '★'.repeat(n) + '☆'.repeat(3 - n) : '';
+const dexFree = () => { dexUrls.forEach(u => URL.revokeObjectURL(u)); dexUrls = [] };
+async function openDex() { let a; try { a = await allPhotos() } catch (e) { say('Birddex går inte att öppna här (privat surfning?).', 4000); return }
+  dexFree(); const gr = $('dexGrid'); gr.textContent = ''; $('dexH').textContent = `Birddex · ${a.length} ${a.length === 1 ? 'bild' : 'bilder'}`;
+  if (!a.length) { const p = document.createElement('p'); p.textContent = 'Inga bilder än. Gå in i skogen, ta upp kikaren och tryck på 📷.'; gr.append(p) }
+  for (const ph of a) { const u = URL.createObjectURL(ph.blob), b = document.createElement('button'), im = new Image(), sp = document.createElement('span'); dexUrls.push(u);
+    im.src = u; im.alt = ''; sp.textContent = `${ph.namn} ${starTxt(ph.stj)}`; b.append(im, sp); b.setAttribute('aria-label', `${ph.namn}, ${new Date(ph.t).toLocaleString('sv-SE')}`); b.onclick = () => openBig(ph, u); gr.append(b) }
+  $('dex').hidden = false }
+function openBig(ph, u) { big = ph; $('bigH').textContent = `${ph.namn} ${starTxt(ph.stj)}`; Object.assign($('bigImg'), { src: u, alt: `${ph.namn}, ${new Date(ph.t).toLocaleString('sv-SE')}` }); $('bigDel').textContent = 'Ta bort'; delete $('bigDel').dataset.arm; $('dexBig').hidden = false }
+// till telefonens bilder. I Claude-artefakten går det bara via plattformens nedladdning (i iOS-appen: dela-arket → "Spara bild");
+// fristående (PWA/LAN) dela-arket på iPhone/Android, annars en vanlig nedladdning. Filen görs direkt i trycket, så att webbläsaren godtar delningen.
+let dl = null; window.claude?.use?.('downloads').then(x => dl = x).catch(() => { });
+$('bigSave').onclick = () => { if (!big) return; const f = new File([big.blob], `fagelspelet_${big.art || 'spangen'}_${new Date(big.t).toISOString().slice(0, 19).replace(/[T:]/g, '-')}.jpg`, { type: 'image/jpeg' });
+  if (dl) { dl.save({ filename: f.name, data: big.blob }).then(() => say('Bilden är sparad.', 2500)).catch(e => { if (e?.code !== 'declined') say(e?.code === 'host_unavailable' ? 'Den här appen kan inte spara filer – öppna spelet i webbläsaren.' : 'Bilden gick inte att spara här.', 4000) }); return }
+  if (navigator.canShare?.({ files: [f] })) navigator.share({ files: [f], title: big.namn }).catch(() => { });
+  else { const a = document.createElement('a'), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000) } };
+$('bigDel').onclick = async () => { const b = $('bigDel'); if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Tryck igen för att ta bort'; return }
+  try { await delPhoto(big.id); $('dexBig').hidden = true; openDex() } catch (e) { say('Kunde inte ta bort bilden.', 3000) } };
+$('bigX').onclick = () => { $('dexBig').hidden = true }; $('dexX').onclick = () => { $('dex').hidden = true; dexFree() }; $('bDex').onclick = openDex;
+
+// ---------------- översiktskartan: hela Stora Tuvan ur OSM (tuvan_m.json), spången, hängbron och var man står ----------------
+function drawOv() { const cv = $('ovC'), r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2), W = r.width, H = r.height; if (!W || !H || !TUVAN) return;
+  cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'), D = TUVAN, P = D.route; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of P) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z) }
+  const pad = 70, sc = Math.min(W / (x1 - x0 + 2 * pad), H / (z1 - z0 + 2 * pad)), ox = W / 2 - (x0 + x1) / 2 * sc, oz = H / 2 - (z0 + z1) / 2 * sc, T = p => [ox + p[0] * sc, oz + p[1] * sc]; // norr uppåt, som kartkameran
+  const path = (pts, close) => { g.beginPath(); pts.forEach((p, i) => { const [a, b] = T(p); i ? g.lineTo(a, b) : g.moveTo(a, b) }); if (close) g.closePath() };
+  const fill = (pts, c) => { path(pts, true); g.fillStyle = c; g.fill() }, line = (pts, w, c) => { path(pts); g.lineWidth = w; g.strokeStyle = c; g.lineJoin = g.lineCap = 'round'; g.stroke() };
+  const LAND = '#97904a', VAT = '#8fbccc'; g.fillStyle = LAND; g.fillRect(0, 0, W, H); fill(D.bay, VAT); for (const l of [D.island, ...D.islets]) fill(l, LAND);
+  for (const w of D.wetland) if (w.length > 2) fill(w, '#c8ad62'); for (const w of D.grass || []) fill(w, '#bdbb6c'); for (const w of D.water || []) fill(w, VAT);
+  line(P, 8, '#2a2235'); line(P, 4.5, '#e0b97f'); line(D.bridge, 8, '#2a2235'); g.setLineDash([2, 3]); line(D.bridge, 4.5, '#fffdf6'); g.setLineDash([]);
+  g.font = '800 14px "Baloo 2", system-ui, sans-serif'; g.textBaseline = 'middle';
+  const pin = (p, txt, c = '#2a2235', dx = 10) => { const [a, b] = T(p); g.beginPath(); g.arc(a, b, 5, 0, 7); g.fillStyle = c; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fffdf6'; g.stroke();
+    g.textAlign = dx < 0 ? 'right' : 'left'; g.lineWidth = 4; g.strokeText(txt, a + dx, b); g.fillStyle = '#2a2235'; g.fillText(txt, a + dx, b) };
+  const bm = [(D.bridge[0][0] + D.bridge[1][0]) / 2, (D.bridge[0][1] + D.bridge[1][1]) / 2];
+  pin(D.parking, 'Parkering', '#2a2235', -10); pin(bm, 'Hängbron', '#2a2235', -10); pin(D.hide, 'Gömslet'); pin(D.tower, 'Tornet (rivet)', '#6c6478', -10);
+  const pp = route.pos(mode === 'map' ? mp.s : hw.s, 0); pin([pp.x, pp.z], `Du · ${Math.round(mode === 'map' ? mp.s : hw.s)} m`, '#d8402f');
+  g.textAlign = 'left'; const m100 = 100 * sc; g.fillStyle = '#2a2235'; g.fillRect(14, H - 22, m100, 4); g.lineWidth = 4; g.strokeStyle = '#fffdf6'; g.strokeText('100 m', 14, H - 34); g.fillText('100 m', 14, H - 34);
+  g.textAlign = 'center'; g.strokeText('N ▲', W - 26, 20); g.fillText('N ▲', W - 26, 20) }
+function openOv() { if (fall) return; $('ov').hidden = false; drawOv() }
+$('bOv').onclick = openOv; $('ovX').onclick = () => { $('ov').hidden = true };
+addEventListener('resize', () => { if (!$('ov').hidden) drawOv() });
+
+// ---------------- start ----------------
+let fixed = null; // ?film: fast bildstorlek i stället för fönstrets
+function resize() { const w = fixed ? fixed[0] : innerWidth, h = fixed ? fixed[1] : innerHeight; renderer.setSize(w, h, false); for (const c of [camMap, camEye, camFall]) { c.aspect = w / h; c.updateProjectionMatrix() } drawBino() }
+addEventListener('resize', resize);
+const texLoad = url => new Promise((ok, no) => new THREE.TextureLoader().load(url, ok, undefined, () => no(new Error('saknas: ' + url))));
+const perf = { cpu: [], sim: [], gl: [], gpu: [], raf: [] };   // cpu = hela bildrutan, gl = renderer.render, sim = cpu − gl (spelets eget arbete)
+(async () => {
+  const D = TUVAN = await (await fetch('tuvan_m.json')).json(); grid = buildGrid(D, { spangW: 1.5 }); route = grid.route; world = makeWorld(grid);
+  const EGNA = new Set((await fetch('assets/skog3d/sasong.json').then(r => r.ok ? r.json() : {}).catch(() => ({})))[SASONG] || []); // årstidens egna OpenArt-ark; resten tonas i shadern
+  if (S3) skog = createSkog({ THREE, scene, world, tid: TID, sasong: SASONG, egna: EGNA }); // före alla material: skogens dis läggs i three.js egna shaderdelar
+  [A, B] = lim ? [lim.s0, lim.s1] : [0, route.L];
+  let style = 'kort'; try { style = JSON.parse(localStorage.getItem('fagel_av') || '{}').style || 'kort' } catch (e) { }
+  const [L, skogT, ang, vass, vatten, spang, panoT, gtex] = await Promise.all([loadLib('', QS.has('platshallare') ? await placeholderJson() : null, { maxPages: +QS.get('sidor') || 4, dir: QS.has('v1') ? 'assets/diorama/v1/' : 'assets/diorama/' }), ...['skogsmark', 'ang', 'starr', 'vatten'].map(n => texLoad(`assets/karta/mark_${n}${EGNA.has('karta/mark_' + n) ? '_' + SASONG : ''}.webp`)), texLoad('assets/spang.jpg'), texLoad('assets/himmel_pano.webp').catch(() => null), texLoad(`assets/gubbe/gubbe_${style}.webp`).catch(() => texLoad('assets/gubbe/gubbe_kort.webp')), skog?.load()]);
+  const skog_ = skogT; // marktexturen (namnet skog är 3D-skogen)
+  lib = L; console.info(lib.real ? `diorama: riktiga utklipp ur assets/diorama${QS.has('v1') ? '/v1' : ''} (${Object.keys(lib.sprites).length} st)` : 'diorama: platshållare ur assets/karta (sprites.json saknas)');
+  // marktexturernas medelfärger: utklippens fötter tonas mot marken där de står (skogsmark, äng, vass, vatten)
+  const mean = t => { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(t.image, 0, 0, 16, 16); const d = g.getImageData(0, 0, 16, 16).data, o = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) for (let j = 0; j < 3; j++) o[j] += d[i + j] / (255 * 256); return o };
+  dio = createDiorama({ THREE, scene, world, lib, ground: groundTone(grid, { skog: mean(skog_), ang: mean(ang), vass: mean(vass), vatten: mean(vatten) }), trim: !QS.has('otrimmat'), allFram: QS.has('allfram') });
+  if (skog) dio.U.uFogD.value = skog.FOG_D;
+  const markM = buildGround({ THREE, scene, grid, tex: { skog: skog_, ang, vass, vatten }, U: dio.U, glsl: skog?.glsl, light: skog?.light, sasong: S3 ? SASONG : 'sommar', egna: EGNA });
+  spangM = buildSpang({ THREE, scene, route, tex: skog ? skog.spangTex : spang, uv: skog ? (s, v) => [v * 1.5 / 1.1, s / 1.1] : undefined }); buildBridge({ THREE, scene, route }); { const pl = buildPlatser({ THREE, scene, route, grid }); platsM = pl.mesh; fiskeplats = pl.fiske; FRI.push(...pl.fri) } pano = buildSky({ THREE, scene, tex: panoT }); gubbe = makeGubbe(gtex);
+  let ater = null; try { ater = JSON.parse(sessionStorage.getItem('fagel_ater')); sessionStorage.removeItem('fagel_ater') } catch (e) { } if (!ater) ater = lasLage(); /* annars: sparat läge < 20 min */ // tillbaka på samma plats efter byte av tid på dygnet
+  mp.s = hw.s = ater ? clamp(+ater.s || 0, A, B) : A + 12; const p0 = route.pos(mp.s, 0); for (const ci of world.span(mp.s, 90)) dio.build(ci);
+  skog?.build(mp.s);
+  birds = createBirds({ THREE, scene, renderer, world, lib, skog, player: hw, fram: dio.fram, cam: () => cur, k: () => k, sfx, hunting: () => mode === 'hunt' && !fall, ring: (x, z) => markM.ring(x, z), fiske: () => SASONG !== 'vinter' && fiskeplats, zoomed: b => kik && b === target,
+    onFlee: b => { if (b === target || b.dist < 12) say('För nära – den flög iväg!', 2500) } });
+  // Fågelplatser (N3/N10): en plats var SLOT_M meter. Arten lottas efter sin täthet på Tuvan (species/arter.json: vikt, Artportalen) bland arterna
+  // som har grafik och vars miljö finns vid platsen (vatten inom räckhåll → sjöfåglar). Flockarter kommer i grupp (flock = [min, max]).
+  // Smakprovet (?smak): talgoxar (gren och inne i kronan) och större hackspett (stam), som förut.
+  const arter = (await (await fetch('species/arter.json')).json()).arter.filter(a => a && a.id && a.namn && SPECIES[a.id]); // artlistan har även kommande vågor: bara arter med grafik visas i spelet och fågelboken
+  bok = createFagelbok({ arter, ljud: u => play(u, .6), grafik: id => !!SPECIES[id] && !SPECIES[id].placeholder });
+  const samling = skapaSamling({ bok, arter, sasong: SASONG, tid: TID, tillampa: c => { if (!gubbe) return; const m = gubbe.material.map; m.image = c; m.needsUpdate = true } }); samling.tick.slut = route.L - 25; // gubbens val, skins och utmärkelser (js/menyvy.js)
+  setInterval(() => samling.tick(Math.max(mp.s, hw.s)), 2000);
+  if (!FILM) SLOTS = lim ? [['talgoxe', 26, 'inside'], ['talgoxe', 62], ['talgoxe', 98, 'inside'], ['talgoxe', 128], ['storre_hackspett', 44], ['storre_hackspett', 112]].map(([id, ds, force]) => ({ id, s: A + ds, force, n: 1 }))
+    : planSlots({ route, grid, arter, SPECIES, sasong: SASONG, tid: TID });
+  resize(); hud(); $('load').hidden = true; perf.load = Math.round(performance.now()); if (DEBUG) { const e = document.createElement('div'); e.id = 'dbg'; document.body.appendChild(e) }
+  window._dio = { samling, THREE, scene, renderer, world, lib, dio, skog, birds, grid, route, mp, hw, look, zoom, view, perf, cams: { camMap, camEye, camFall }, bok, SLOTS, arter, SASONG, TID, enterHunt, enterMap, setKik, aimAt, frame, lim: [A, B],
+    get mode() { return mode }, get k() { return k }, get fall() { return fall }, get cur() { return cur }, get kik() { return kik }, get target() { return target }, get seenV() { return seenV }, set zSel(v) { zSel = v; hud() }, set manual(v) { manual = v }, binoPaint, stat, setSize(w, h, dpr) { fixed = [w, h]; renderer.setPixelRatio(dpr); resize() },
+    // kör sec sekunder med fast tidssteg utan requestAnimationFrame (självtest, film, mätning i en dold flik); resume() återgår till realtid
+    run(sec, dt = 1 / 60) { manual = true; for (let i = 0, n = Math.round(sec / dt); i < n; i++) frame(last + dt * 1000, dt) }, resume() { if (manual) { manual = false; last = performance.now(); requestAnimationFrame(frame) } } };
+  if (ater && (ater.lage || 'hunt') === 'hunt') { enterHunt(); fall.t = fall.dur; look.yaw = +ater.yaw || look.yaw }
+  const artVy = skapaArter({ bok, nu: () => ({ sasong: SASONG, tid: TID }) }), tut = skapaTutorial();
+  if (!FILM) skapaMeny({ hamta: () => ({ lage: mode, s: mode === 'hunt' ? hw.s : mp.s, yaw: look.yaw }), pausa: b => { pausad = b; if (!b) last = performance.now() },
+    ljud: { av: () => ljudAv, satt: a => { ljudAv = a; try { localStorage.setItem('fagel_ljud', a ? '0' : '1') } catch (e) { } if (!ac) return; if (a) ac.suspend(); else ac.resume().then(ambient).catch(() => { }) } }, bok: () => $('bBok')?.click(), vyer: { ...samling.vyer, arter: artVy.vy }, tutorial: () => tut.oppna() });
+  if (FILM) (await import('./js/film.js')).film(window._dio); else requestAnimationFrame(frame);
+})().catch(e => { $('load').textContent = 'Fel: ' + e.message; console.error(e) });
+
+// ---------------- huvudloop ----------------
+let last = performance.now(), manual = false, fpsAcc = 0, fpsN = 0, dbgT = 0, dbgN = 0;
+const stat = a => { const s = [...a].sort((x, y) => x - y), q = p => s[Math.min(s.length - 1, Math.floor(p * s.length))]; return s.length ? { n: s.length, median: +q(.5).toFixed(2), p95: +q(.95).toFixed(2), max: +s[s.length - 1].toFixed(2) } : null };
+let pausad = false; // huvudmenyn öppen: världen står stilla
+function frame(now, fixedDt) { if (pausad && fixedDt == null) { last = now; requestAnimationFrame(frame); return } const c0 = performance.now(), rawDt = (now - last) / 1000, dt = fixedDt ?? Math.max(0, Math.min(.05, rawDt)); last = now; const t = now / 1000;
+  if (fall) { fall.t += dt; if (fall.t >= fall.dur) { fall = null; hud() } }
+  const e = fall ? smooth(fall.t / fall.dur) : 1, w = mode === 'hunt' ? e : 1 - e; k = fallK(w); // w: 0 = kartkameran, 1 = ögat. k: 1 = kartskala, 0 = jaktläget
+  for (const q of SLOTS) { const d = Math.abs(q.s - (mode === 'map' ? mp.s : hw.s)); if (!q.b && d < 100) q.b = Array.from({ length: q.n }, () => birds.add(q.id, q.s, q.force)); else if (q.b && d > 150) { for (const b of q.b) birds.remove(b); q.b = null } } // fåglarna följer gubben längs leden (en flock per plats)
+
+  if (mode === 'map' && !fall) { // ---- kartan: styrspak/WASD med magnetisk spång, tryck-för-att-gå (N6)
+    let ix = stickV.x, iy = stickV.y; if (keys.a || keys.arrowleft) ix -= 1; if (keys.d || keys.arrowright) ix += 1; if (keys.w || keys.arrowup) iy -= 1; if (keys.s || keys.arrowdown) iy += 1;
+    const s0 = mp.s; stepPlayer(mp, { x: ix, y: iy }, dt, { paths: [route] }); if (mp.s < A || mp.s > B) { mp.s = clamp(mp.s, A, B); mp.vs = 0; mp.goal = null }
+    const tg = route.tangent(mp.s), vx = tg.tx * mp.vs + tg.nx * mp.vl, vz = tg.tz * mp.vs + tg.nz * mp.vl;
+    if (Math.hypot(vx, vz) > .2) { const side = Math.abs(vx) > Math.abs(vz) * 1.15; G.row = side ? 1 : vz > 0 ? 0 : 2; G.flip = side && vx < 0 ? -1 : 1; if (Math.abs(mp.vs) > .2) G.dirS = Math.sign(mp.vs) }
+    const st0 = Math.floor(G.phase * 2); G.phase += mp.speed * dt / 1.0; if (Math.floor(G.phase * 2) !== st0 && mp.speed > .15) play(pickA(STEP.spang), .35); // gångrutorna följer farten, steg mot trä
+    const kl = Math.min(1, dt * 4); lead.x += (vx * .3 - lead.x) * kl; lead.z += (vz * .3 - lead.z) * kl;             // kameran ligger lätt före
+  } else if (mode === 'hunt') { // ---- jaktläget: Gå/Stanna, Smyg, tryck på spången (demo v2)
+    if (!fall) stepWalk(hw, dt, A, B, kik); if (!hw.on && hw.goal == null && $('bGo').textContent[0] !== '▶') hud();
+    if (lookId === null) { look.yaw += look.vy * dt; look.pitch = clamp(look.pitch + look.vp * dt, -.7, 1.3); look.vy = coast(look.vy, dt); look.vp = coast(look.vp, dt) } // tröghet efter släpp
+    if (aim) { aim.t -= dt; look.yaw += wrapA(aim.y - look.yaw) * Math.min(1, dt * 8); look.pitch += (aim.p - look.pitch) * Math.min(1, dt * 8); if (aim.t < 0) aim = null }
+    spring(zoom, kik ? zSel : 1, dt);
+    const ga = gait(hw.ph); if (ga.step !== hw.step) { hw.step = ga.step; if (hw.v > .15) play(pickA(hw.gait === GAIT.sneak ? STEP.smyg : STEP.spang), hw.gait === GAIT.sneak ? .4 : .55, (ga.step % 2 ? -1 : 1) * .15) } // steg mot trä vid fotisättning
+  }
+  // ---- hängbron gungar: stegen sätter fart på den (mest mitt på), utanför klingar den av till en svag vindgungning
+  { const sP = mode === 'map' ? mp.s : hw.s, u = bridgeU(route, sP), on = u > 0 && u < 1, v = mode === 'map' ? mp.speed : Math.abs(hw.v);
+    br.amp += ((on ? .025 + .05 * Math.min(1, v / 1.4) : .006) - br.amp) * Math.min(1, dt * (on ? 1.2 : .4)); br.ph += dt * Math.PI * 2 * .85; SWAY.value = br.amp * Math.sin(br.ph);
+    br.roll = on ? br.amp * Math.sin(br.ph * .5 + 1) * .35 * Math.sin(Math.PI * u) : 0 }
+  // ---- jaktkameran: ögonhöjd, huvudgung i takt med stegen
+  { const pp = eyeBase(), Gt = hw.gait, gk = clamp(hw.v / Gt.v, 0, 1.2) * (kik ? .3 : 1), ga = gait(hw.ph);
+    camEye.position.set(pp.x, pp.y + ga.y * Gt.bob * gk, pp.z); let yo = 0, po = 0; if (kik) { yo = Math.sin(t * 1.3) * .0022 + Math.sin(t * 3.1) * .001; po = Math.sin(t * 1.7) * .0018 }
+    camEye.rotation.set(look.pitch + po, look.yaw + yo, ga.roll * Gt.roll * gk + br.roll); const fov = (camEye.aspect < 1 ? 68 : 58) / zoom.x; if (fov !== camEye.fov) { camEye.fov = fov; camEye.updateProjectionMatrix() } }
+  // ---- kartkameran: snett ovanifrån, låst på gubben, synbredd view.w (N2)
+  const gp = route.pos(mode === 'map' ? mp.s : hw.s, mp.lat), hfM = 2 * Math.atan(Math.tan(MAP_FOV * Math.PI / 360) * camMap.aspect), dM = view.w / (2 * Math.tan(hfM / 2));
+  camMap.position.set(gp.x + lead.x, .8 + Math.sin(MAP_EL) * dM, gp.z + lead.z + Math.cos(MAP_EL) * dM); camMap.rotation.set(-MAP_EL, 0, 0);
+  // ---- övergången: kameran sänks i en båge ner över spången bakom gubben och in i hans ögon (eller lyfter tillbaka). Blicken går från gubben till dit han tittar.
+  if (fall) { // banans form väljs en gång per fall, så att den inte sveper genom en krona (fallPlan)
+    fall.plan ||= fallPlan(route, hw.s, hw.dir, camMap.position, camEye.position, world.near(hw.s, 30).filter(o => o.tree && o.d < 20 && dress(o, lib)));
+    fallPath(route, hw.s, hw.dir, camMap.position, camEye.position, w, camFall.position, fall.plan); camEye.updateMatrixWorld();
+    camFall.lookAt(new V(gp.x + lead.x, .8, gp.z + lead.z).lerp(new V(0, 0, -8).applyMatrix4(camEye.matrixWorld), smooth(w)));
+    camFall.fov = lerp(MAP_FOV, camEye.fov, smooth((w - .1) / .8)); camFall.near = Math.max(.05, 1 - w); camFall.updateProjectionMatrix(); cur = camFall } else cur = mode === 'map' ? camMap : camEye;
+  // ---- kikarens djupskärpa: skärpan dras mot fågeln man siktar på (den är skarp, löven mjuknar med avståndet från den); utan mål bara en antydan.
+  // Är fågeln helt skymd finns det ingen skarp fågel att vila på, och då blir djupskärpan bara grön gröt: skärpan läggs tillbaka så att
+  // lövväggen framför syns som löv. Först då går det att läsa av att man står fel och ska gå en bit, som meddelandet säger (N15).
+  const skarp = kik && target && seenV >= .2;
+  dof += ((skarp ? 1 : kik && !target ? .3 : 0) - dof) * Math.min(1, dt * 6); if (target) focus += (target.dist - focus) * Math.min(1, dt * 5); dio.U.uDof.value = dof * clamp(zoom.x - 1); dio.U.uFocus.value = focus;
+  cur.updateMatrixWorld(); scene.fog.density = (skog ? skog.FOG_D : FOG_D) * (1 - k);
+  // 3D-skogen tar över när kameran är nere i ögonhöjd (k < .5): utklippen och panoramahimlen döljs, spången får skogens ljus. På kartan byggs skogen i bakgrunden.
+  if (skog) { skog.update(cur.position, k, mode === 'map' ? mp.s : hw.s, dt, mode === 'map' && !fall ? 3 : 5); dio.show = !skog.on; pano.visible = !skog.on; spangM.material.color.setRGB(...(skog.on ? skog.light : [1, 1, 1])); for (const q of platsM.material) q.color.copy(spangM.material.color) }
+  dio.update(cur.position, k, mode === 'map' ? mp.s : hw.s, mode === 'map' && !fall ? 60 : 85); poseGubbe(t); birds.update(dt, t);
+  if (mode === 'hunt') huntHud(dt); else { let nb = null; for (const b of birds.birds) if (b.state !== 'gone' && !b.pending && (!nb || b.pos.distanceTo(gubbe.position) < nb.pos.distanceTo(gubbe.position))) nb = b; hintTo(nb, gubbe.position, 0);
+    $('rTag').textContent = 'Stora Tuvan'; $('sName').textContent = 'Spången'; $('sLat').textContent = `${Math.round(mp.s)} / ${Math.round(route.L)} m`; if (performance.now() > holdUntil) say(`${Math.round(route.L - mp.s)} m kvar till gömslet.`) }
+  // ---- dynamisk upplösning 1,5–2 (N16)
+  fpsAcc += rawDt; fpsN++; if (fpsAcc > .5 && fixedDt == null) { const d = nextDpr(dq, fpsN / fpsAcc, fpsAcc, dprMin, dprMax); fpsAcc = fpsN = 0; if (d !== renderer.getPixelRatio()) { renderer.setPixelRatio(d); resize() } }
+  const r0 = performance.now(); renderer.render(scene, cur); const glms = performance.now() - r0; if (snapReq) { snapReq = false; snap() } // bilden finns i WebGL-bufferten bara nu
+  const ms = performance.now() - c0; perf.cpu.push(ms); perf.gl.push(glms); perf.sim.push(ms - glms); perf.raf.push(rawDt * 1000);
+  if (perf.cpu.length > 1800) for (const a of [perf.cpu, perf.gl, perf.sim, perf.raf]) a.shift();
+  if (perf.finish) { renderer.getContext().finish(); perf.gpu.push(performance.now() - c0) }
+  if (DEBUG) { dbgN++; dbgT += rawDt; if (dbgT > .5) { const i = renderer.info.render; $('dbg').textContent = `${(dbgN / dbgT).toFixed(0)} fps · ${stat(perf.cpu.slice(-60)).median} ms cpu\n${mode}${fall ? ' (fall)' : ''} · dpr ${renderer.getPixelRatio()}\n${i.calls} anrop · ${i.triangles} tri\n${skog?.on ? skog.stats().bitar + ' skogsbitar · 3D' : dio.instances + ' utklipp · ' + (lib.real ? 'riktiga' : 'platshållare')}`; dbgN = dbgT = 0 } }
+  if (!manual) requestAnimationFrame(frame) }
+</script>
+</html>

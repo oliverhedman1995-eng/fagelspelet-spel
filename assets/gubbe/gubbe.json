@@ -1,0 +1,34 @@
+{
+ "size": 128,
+ "cols": 8,
+ "clips": {
+  "kort": 24,
+  "flator": 24,
+  "lockar": 24,
+  "keps": 24
+ },
+ "rows": [
+  "fram",
+  "hoger",
+  "bak"
+ ],
+ "walk": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "idle": [
+  6,
+  7
+ ],
+ "foot": [
+  64,
+  124
+ ],
+ "ppm": 96,
+ "left": "mirror hoger",
+ "note": "one atlas per hairstyle: row 0 fram, row 1 hoger, row 2 bak; cols 0-5 walk, 6-7 idle. Colours keep the B26 reference hues (olive hat, brown hair, light skin, orange jacket, brown trousers) for recolor()."
+}

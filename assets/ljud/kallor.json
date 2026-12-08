@@ -1,0 +1,363 @@
+{
+ "talgoxe_sang.mp3": {
+  "art": "parus major",
+  "xc": "XC1169119",
+  "inspelare": "Philippe Grange",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1169119",
+  "typ": "call, song",
+  "kvalitet": "A",
+  "land": "France"
+ },
+ "blames_sang.mp3": {
+  "art": "cyanistes caeruleus",
+  "xc": "XC1142066",
+  "inspelare": "Philippe_Grange",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1142066",
+  "typ": "song",
+  "kvalitet": "B",
+  "land": "France"
+ },
+ "bofink_sang.mp3": {
+  "art": "fringilla coelebs",
+  "xc": "XC1088506",
+  "inspelare": "Sonothèque ADVL",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1088506",
+  "typ": "song",
+  "kvalitet": "A",
+  "land": "France"
+ },
+ "grasand_lock.mp3": {
+  "art": "anas platyrhynchos",
+  "xc": "XC62258",
+  "inspelare": "Jonathon Jongsma",
+  "licens": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://xeno-canto.org/62258",
+  "typ": "call",
+  "kvalitet": "A",
+  "land": "United States"
+ },
+ "sangsvan_lock.mp3": {
+  "art": "cygnus cygnus",
+  "xc": "XC1041145",
+  "inspelare": "Sonothèque ADVL",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1041145",
+  "typ": "call",
+  "kvalitet": "B",
+  "land": "France"
+ },
+ "storre_hackspett_trumning.mp3": {
+  "art": "dendrocopos major",
+  "xc": "XC1133218",
+  "inspelare": "Lionel Triboulin",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1133218",
+  "typ": "drumming",
+  "kvalitet": "B",
+  "land": "France"
+ },
+ "notvacka_sang.mp3": {
+  "art": "sitta europaea",
+  "xc": "XC804960",
+  "inspelare": "Sonothèque ADVL",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/804960",
+  "typ": "song",
+  "kvalitet": "A",
+  "land": "France"
+ },
+ "trana_lock.mp3": {
+  "art": "grus grus",
+  "xc": "XC803895",
+  "inspelare": "Grégoire Chauvot, Mélia Roger",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/803895",
+  "typ": "call",
+  "kvalitet": "A",
+  "land": "Sweden"
+ },
+ "gluttsnappa_lock.mp3": {
+  "art": "tringa nebularia",
+  "xc": "XC1107766",
+  "inspelare": "Sonothèque ADVL",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1107766",
+  "typ": "call, flight call, song",
+  "kvalitet": "B",
+  "land": "France"
+ },
+ "brushane_lock.mp3": {
+  "art": "calidris pugnax",
+  "xc": "XC1157164",
+  "inspelare": "Teet Sirotkin",
+  "licens": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://xeno-canto.org/1157164",
+  "typ": "call",
+  "kvalitet": "B",
+  "land": "Norway"
+ },
+ "domherre_lock.mp3": {
+  "art": "pyrrhula pyrrhula",
+  "xc": "XC931807",
+  "inspelare": "Sonothèque ADVL",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/931807",
+  "typ": "call",
+  "kvalitet": "B",
+  "land": "France"
+ },
+ "fiskgjuse_lock.mp3": {
+  "art": "pandion haliaetus",
+  "xc": "XC1169889",
+  "inspelare": "Pascal Christe",
+  "licens": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://xeno-canto.org/1169889",
+  "typ": "begging call",
+  "kvalitet": "B",
+  "land": "Switzerland"
+ },
+ "mindre_hackspett_lock.mp3": {
+  "art": "dryobates minor",
+  "xc": "XC1182680",
+  "inspelare": "Sonothèque ADVL",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1182680",
+  "typ": "song",
+  "kvalitet": "B",
+  "land": "France"
+ },
+ "vitryggig_hackspett_trumning.mp3": {
+  "art": "dendrocopos leucotos",
+  "xc": "XC701457",
+  "inspelare": "Nikita Panfilov",
+  "licens": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://xeno-canto.org/701457",
+  "typ": "uncertain",
+  "kvalitet": "B",
+  "land": "Russian Federation"
+ },
+ "gragas_lock.mp3": {
+  "art": "anser anser",
+  "xc": "XC1174837",
+  "inspelare": "Petr Holecek",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1174837",
+  "typ": "alarm call",
+  "kvalitet": "A",
+  "land": "Czech Republic"
+ },
+ "skrattmas_lock.mp3": {
+  "art": "chroicocephalus ridibundus",
+  "xc": "XC1193704",
+  "inspelare": "Lionel Triboulin",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1193704",
+  "typ": "call, flight call",
+  "kvalitet": "A",
+  "land": "France"
+ },
+ "lovsangare_sang.mp3": {
+  "art": "phylloscopus trochilus",
+  "xc": "XC989893",
+  "inspelare": "Noé Ferrari",
+  "licens": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://xeno-canto.org/989893",
+  "typ": "song",
+  "kvalitet": "A",
+  "land": "France"
+ },
+ "rodhake_sang.mp3": {
+  "art": "erithacus rubecula",
+  "xc": "XC1185224",
+  "inspelare": "Philippe Grange",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1185224",
+  "typ": "dawn song, chant d'automne",
+  "kvalitet": "A",
+  "land": "France"
+ },
+ "savsparv_sang.mp3": {
+  "art": "emberiza schoeniclus",
+  "xc": "XC1105574",
+  "inspelare": "Kevin Guille",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1105574",
+  "typ": "song",
+  "kvalitet": "A",
+  "land": "Ukraine"
+ },
+ "tofsvipa_lock.mp3": {
+  "art": "vanellus vanellus",
+  "xc": "XC902884",
+  "inspelare": "Jochem verweij",
+  "licens": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://xeno-canto.org/902884",
+  "typ": "alarm call, flight call",
+  "kvalitet": "A",
+  "land": "Sweden"
+ },
+ "gardsmyg_sang.mp3": {
+  "art": "troglodytes troglodytes",
+  "xc": "XC1148550",
+  "inspelare": "Philippe_Grange",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1148550",
+  "typ": "song",
+  "kvalitet": "B",
+  "land": "France"
+ },
+ "skaggdopping_lock.mp3": {
+  "art": "podiceps cristatus",
+  "xc": "XC925320",
+  "inspelare": "Sonothèque ADVL",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/925320",
+  "typ": "call",
+  "kvalitet": "B",
+  "land": "France"
+ },
+ "savsangare_sang.mp3": {
+  "art": "acrocephalus schoenobaenus",
+  "xc": "XC991105",
+  "inspelare": "Noé Ferrari",
+  "licens": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://xeno-canto.org/991105",
+  "typ": "song",
+  "kvalitet": "A",
+  "land": "France"
+ },
+ "brun_karrhok_lock.mp3": {
+  "art": "circus aeruginosus",
+  "xc": "XC705925",
+  "inspelare": "Sonothèque ADVL",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/705925",
+  "typ": "call",
+  "kvalitet": "B",
+  "land": "France"
+ },
+ "skrantarna_lock.mp3": {
+  "art": "hydroprogne caspia",
+  "xc": "XC1180608",
+  "inspelare": "Christian Kahle",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1180608",
+  "typ": "call",
+  "kvalitet": "B",
+  "land": "Germany",
+  "vald": false
+ },
+ "enkelbeckasin_lock.mp3": {
+  "art": "gallinago gallinago",
+  "xc": "XC1193623",
+  "inspelare": "Lionel Triboulin",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1193623",
+  "typ": "call, flight call",
+  "kvalitet": "A",
+  "land": "France"
+ },
+ "mindre_flugsnappare_lock.mp3": {
+  "art": "ficedula parva",
+  "xc": "XC1043703",
+  "inspelare": "Sonothèque ADVL",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/1043703",
+  "typ": "call",
+  "kvalitet": "B",
+  "land": "France"
+ },
+ "storspov_sang.mp3": {
+  "art": "numenius arquata",
+  "xc": "XC987706",
+  "inspelare": "wilmet sebastien",
+  "licens": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://xeno-canto.org/987706",
+  "typ": "song",
+  "kvalitet": "B",
+  "land": "France"
+ },
+ "havsorn_lat.mp3": {
+  "art": "haliaeetus albicilla",
+  "licens": "ElevenLabs SFX (genererat, ej inspelning)",
+  "prompt": "White-tailed eagle call, a high-pitched yelping series of short barking notes, klee-klee-klee-klee, somewhat gull-like, outdoors over a lake, no screech",
+  "typ": "call",
+  "modell": "eleven_text_to_sound_v3",
+  "generation_id": "MdfhVy1EWrAPq7p8TpyF",
+  "original": "sfx/raw/havsorn_lat_t2.mp3",
+  "ovriga_tagningar": [
+   "sfx/raw/havsorn_lat_t1.mp3",
+   "sfx/raw/havsorn_lat_t3.mp3"
+  ],
+  "langd_s": 3.16,
+  "lufs": -17.5,
+  "genererat": "2026-11"
+ },
+ "knipa_vinge.mp3": {
+  "art": "bucephala clangula",
+  "licens": "ElevenLabs SFX (genererat, ej inspelning)",
+  "prompt": "Common goldeneye duck flying past, loud metallic whistling ringing wing noise from fast wingbeats, passing overhead, no vocals",
+  "typ": "wing whistle (flight)",
+  "modell": "eleven_text_to_sound_v3",
+  "generation_id": "UvzbSDbEpsr86esOwODb",
+  "original": "sfx/raw/knipa_vinge_t2.mp3",
+  "ovriga_tagningar": [
+   "sfx/raw/knipa_vinge_t1.mp3",
+   "sfx/raw/knipa_vinge_t3.mp3"
+  ],
+  "langd_s": 3.51,
+  "lufs": -17.7,
+  "genererat": "2026-11"
+ },
+ "knipa_spel.mp3": {
+  "art": "bucephala clangula",
+  "licens": "ElevenLabs SFX (genererat, ej inspelning)",
+  "prompt": "Male goldeneye duck courtship call on a lake, a short harsh rasping two-part bee-beeech, followed by a soft water splash, outdoors",
+  "typ": "male display call",
+  "modell": "eleven_text_to_sound_v3",
+  "generation_id": "KQ6yk0dSLrl5WsG0CIVc",
+  "original": "sfx/raw/knipa_spel_t1.mp3",
+  "ovriga_tagningar": [
+   "sfx/raw/knipa_spel_t2.mp3",
+   "sfx/raw/knipa_spel_t3.mp3"
+  ],
+  "langd_s": 2.9,
+  "lufs": -17.4,
+  "genererat": "2026-11"
+ },
+ "lappuggla_hoande.mp3": {
+  "art": "strix nebulosa",
+  "licens": "ElevenLabs SFX (genererat, ej inspelning)",
+  "prompt": "Great grey owl territorial call, a slow series of about ten very deep, soft, muffled hoo notes, evenly spaced and gradually fading, still dusk over a bog and forest, no other birds",
+  "typ": "male territorial call",
+  "modell": "eleven_text_to_sound_v3",
+  "generation_id": "fFSodEsnzAWGf7slOht7",
+  "original": "sfx/raw/lappuggla_hoande_t2.mp3",
+  "ovriga_tagningar": [
+   "sfx/raw/lappuggla_hoande_t1.mp3",
+   "sfx/raw/lappuggla_hoande_t3.mp3"
+  ],
+  "langd_s": 5.34,
+  "lufs": -17.4,
+  "genererat": "2026-11"
+ },
+ "rosenfink_sang.mp3": {
+  "art": "carpodacus erythrinus",
+  "licens": "ElevenLabs SFX (genererat, ej inspelning)",
+  "prompt": "Common rosefinch male song, a clear sweet whistled phrase of four notes rising and falling, pleased-to-meet-you, from a bush on an early summer morning, single bird",
+  "typ": "male song",
+  "modell": "eleven_text_to_sound_v3",
+  "generation_id": "PoLYDyWozFiaZdLtBlYk",
+  "original": "sfx/raw/rosenfink_sang_t1.mp3",
+  "ovriga_tagningar": [
+   "sfx/raw/rosenfink_sang_t2.mp3",
+   "sfx/raw/rosenfink_sang_t3.mp3"
+  ],
+  "langd_s": 3.09,
+  "lufs": -17.4,
+  "genererat": "2026-11"
+ }
+}

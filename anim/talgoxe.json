@@ -1,0 +1,16 @@
+{
+ "size": 256,
+ "cols": 8,
+ "fps": 12.0,
+ "clips": {
+  "vila": 61,
+  "titta": 61,
+  "picka": 61,
+  "hoppa": 49,
+  "rufsa": 61,
+  "lyft": 18,
+  "flaxa": 28,
+  "landa": 16
+ },
+ "feet": 0.847
+}

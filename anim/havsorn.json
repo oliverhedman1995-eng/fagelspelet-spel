@@ -1,0 +1,18 @@
+{
+ "size": 256,
+ "cols": 8,
+ "fps": 12.0,
+ "clips": {
+  "flaxa": 37,
+  "fodosok": 61,
+  "landa": 61,
+  "lyft": 25,
+  "rufsa": 61,
+  "titta": 61,
+  "vila": 61,
+  "glida": 61,
+  "fiska": 61,
+  "bar": 61
+ },
+ "feet": 0.923
+}

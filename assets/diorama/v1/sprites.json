@@ -1,0 +1,1104 @@
+{
+ "bjork_ung": {
+  "art": "bjork",
+  "bak": "bjork_ung_bak.webp",
+  "fram": "bjork_ung_fram.webp",
+  "hojd_m": 12.0,
+  "fot": [
+   322,
+   1875
+  ],
+  "px_per_m": 156.1,
+  "sittplatser": [
+   {
+    "x": 328,
+    "y": 5,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 447,
+    "y": 1038,
+    "typ": "gren",
+    "lutning": 9
+   },
+   {
+    "x": 319,
+    "y": 212,
+    "typ": "gren",
+    "lutning": -29
+   },
+   {
+    "x": 288,
+    "y": 595,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 240,
+    "y": 1197,
+    "typ": "gren",
+    "lutning": -14
+   },
+   {
+    "x": 347,
+    "y": 407,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 225,
+    "y": 179,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 159,
+    "y": 1178,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 563,
+    "y": 963,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 412,
+    "y": 592,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 341,
+    "y": 1313,
+    "typ": "stam",
+    "lutning": 90
+   },
+   {
+    "x": 327,
+    "y": 938,
+    "typ": "stam",
+    "lutning": 90
+   }
+  ]
+ },
+ "bjork_gammal": {
+  "art": "bjork",
+  "bak": "bjork_gammal_bak.webp",
+  "fram": "bjork_gammal_fram.webp",
+  "hojd_m": 18.0,
+  "fot": [
+   469,
+   1854
+  ],
+  "px_per_m": 102.9,
+  "sittplatser": [
+   {
+    "x": 479,
+    "y": 5,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 210,
+    "y": 963,
+    "typ": "gren",
+    "lutning": -40
+   },
+   {
+    "x": 505,
+    "y": 267,
+    "typ": "gren",
+    "lutning": -24
+   },
+   {
+    "x": 630,
+    "y": 1427,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 639,
+    "y": 736,
+    "typ": "gren",
+    "lutning": 25
+   },
+   {
+    "x": 224,
+    "y": 1437,
+    "typ": "gren",
+    "lutning": 15
+   },
+   {
+    "x": 328,
+    "y": 396,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 697,
+    "y": 1304,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 821,
+    "y": 642,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 259,
+    "y": 914,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 543,
+    "y": 1298,
+    "typ": "stam",
+    "lutning": 90
+   },
+   {
+    "x": 543,
+    "y": 928,
+    "typ": "stam",
+    "lutning": 90
+   }
+  ]
+ },
+ "bjork_klyka": {
+  "art": "bjork",
+  "bak": "bjork_klyka_bak.webp",
+  "fram": "bjork_klyka_fram.webp",
+  "hojd_m": 17.0,
+  "fot": [
+   564,
+   1875
+  ],
+  "px_per_m": 110.2,
+  "sittplatser": [
+   {
+    "x": 388,
+    "y": 5,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 212,
+    "y": 704,
+    "typ": "gren",
+    "lutning": -20
+   },
+   {
+    "x": 873,
+    "y": 1019,
+    "typ": "gren",
+    "lutning": 13
+   },
+   {
+    "x": 388,
+    "y": 202,
+    "typ": "gren",
+    "lutning": -40
+   },
+   {
+    "x": 832,
+    "y": 600,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 432,
+    "y": 975,
+    "typ": "gren",
+    "lutning": -33
+   },
+   {
+    "x": 531,
+    "y": 324,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 952,
+    "y": 1007,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 284,
+    "y": 944,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 74,
+    "y": 621,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 638,
+    "y": 1313,
+    "typ": "stam",
+    "lutning": 90
+   },
+   {
+    "x": 754,
+    "y": 938,
+    "typ": "stam",
+    "lutning": 90
+   }
+  ]
+ },
+ "bjork_hang": {
+  "art": "bjork",
+  "bak": "bjork_hang_bak.webp",
+  "fram": "bjork_hang_fram.webp",
+  "hojd_m": 20.0,
+  "fot": [
+   464,
+   1879
+  ],
+  "px_per_m": 93.8,
+  "sittplatser": [
+   {
+    "x": 441,
+    "y": 5,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 158,
+    "y": 1220,
+    "typ": "gren",
+    "lutning": 40
+   },
+   {
+    "x": 454,
+    "y": 208,
+    "typ": "gren",
+    "lutning": 32
+   },
+   {
+    "x": 609,
+    "y": 860,
+    "typ": "gren",
+    "lutning": 28
+   },
+   {
+    "x": 631,
+    "y": 1351,
+    "typ": "gren",
+    "lutning": -14
+   },
+   {
+    "x": 253,
+    "y": 660,
+    "typ": "gren",
+    "lutning": 24
+   },
+   {
+    "x": 506,
+    "y": 189,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 85,
+    "y": 1566,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 669,
+    "y": 942,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 148,
+    "y": 767,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 485,
+    "y": 1315,
+    "typ": "stam",
+    "lutning": 90
+   },
+   {
+    "x": 488,
+    "y": 940,
+    "typ": "stam",
+    "lutning": 90
+   }
+  ]
+ },
+ "bjork_lutande": {
+  "art": "bjork",
+  "bak": "bjork_lutande_bak.webp",
+  "fram": "bjork_lutande_fram.webp",
+  "hojd_m": 14.0,
+  "fot": [
+   248,
+   1872
+  ],
+  "px_per_m": 133.6,
+  "sittplatser": [
+   {
+    "x": 584,
+    "y": 5,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 726,
+    "y": 697,
+    "typ": "gren",
+    "lutning": -33
+   },
+   {
+    "x": 197,
+    "y": 1635,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 384,
+    "y": 1066,
+    "typ": "gren",
+    "lutning": 35
+   },
+   {
+    "x": 484,
+    "y": 350,
+    "typ": "gren",
+    "lutning": -26
+   },
+   {
+    "x": 286,
+    "y": 1349,
+    "typ": "gren",
+    "lutning": 9
+   },
+   {
+    "x": 696,
+    "y": 353,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 520,
+    "y": 1240,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 250,
+    "y": 762,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 850,
+    "y": 849,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 321,
+    "y": 1311,
+    "typ": "stam",
+    "lutning": 90
+   },
+   {
+    "x": 420,
+    "y": 937,
+    "typ": "stam",
+    "lutning": 90
+   }
+  ]
+ },
+ "bjork_torraka": {
+  "art": "bjork",
+  "bak": "bjork_torraka_bak.webp",
+  "fram": null,
+  "hojd_m": 11.0,
+  "fot": [
+   312,
+   1849
+  ],
+  "px_per_m": 167.9,
+  "sittplatser": [
+   {
+    "x": 318,
+    "y": 72,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 664,
+    "y": 483,
+    "typ": "gren",
+    "lutning": 25
+   },
+   {
+    "x": 237,
+    "y": 1556,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 30,
+    "y": 92,
+    "typ": "gren",
+    "lutning": -11
+   },
+   {
+    "x": 269,
+    "y": 947,
+    "typ": "gren",
+    "lutning": 40
+   },
+   {
+    "x": 230,
+    "y": 501,
+    "typ": "gren",
+    "lutning": 33
+   },
+   {
+    "x": 346,
+    "y": 1315,
+    "typ": "stam",
+    "lutning": 90
+   },
+   {
+    "x": 349,
+    "y": 959,
+    "typ": "stam",
+    "lutning": 90
+   }
+  ]
+ },
+ "al_1": {
+  "art": "al",
+  "bak": "al_1_bak.webp",
+  "fram": "al_1_fram.webp",
+  "hojd_m": 14.0,
+  "fot": [
+   358,
+   1888
+  ],
+  "px_per_m": 134.7,
+  "sittplatser": [
+   {
+    "x": 370,
+    "y": 5,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 190,
+    "y": 1357,
+    "typ": "gren",
+    "lutning": 23
+   },
+   {
+    "x": 386,
+    "y": 430,
+    "typ": "gren",
+    "lutning": 28
+   },
+   {
+    "x": 466,
+    "y": 1030,
+    "typ": "gren",
+    "lutning": 24
+   },
+   {
+    "x": 279,
+    "y": 748,
+    "typ": "gren",
+    "lutning": -20
+   },
+   {
+    "x": 484,
+    "y": 1468,
+    "typ": "gren",
+    "lutning": 23
+   },
+   {
+    "x": 325,
+    "y": 139,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 591,
+    "y": 1428,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 81,
+    "y": 801,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 641,
+    "y": 561,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 366,
+    "y": 1322,
+    "typ": "stam",
+    "lutning": 90
+   },
+   {
+    "x": 352,
+    "y": 945,
+    "typ": "stam",
+    "lutning": 90
+   }
+  ]
+ },
+ "al_2": {
+  "art": "al",
+  "bak": "al_2_bak.webp",
+  "fram": "al_2_fram.webp",
+  "hojd_m": 11.0,
+  "fot": [
+   585,
+   1816
+  ],
+  "px_per_m": 164.9,
+  "sittplatser": [
+   {
+    "x": 584,
+    "y": 5,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 913,
+    "y": 906,
+    "typ": "gren",
+    "lutning": 25
+   },
+   {
+    "x": 373,
+    "y": 557,
+    "typ": "gren",
+    "lutning": -38
+   },
+   {
+    "x": 387,
+    "y": 1158,
+    "typ": "gren",
+    "lutning": 21
+   },
+   {
+    "x": 778,
+    "y": 492,
+    "typ": "gren",
+    "lutning": 21
+   },
+   {
+    "x": 318,
+    "y": 858,
+    "typ": "gren",
+    "lutning": 18
+   },
+   {
+    "x": 356,
+    "y": 827,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 1108,
+    "y": 821,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 976,
+    "y": 1155,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 813,
+    "y": 786,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 605,
+    "y": 1271,
+    "typ": "stam",
+    "lutning": 90
+   }
+  ]
+ },
+ "salg": {
+  "art": "salg",
+  "bak": "salg_bak.webp",
+  "fram": "salg_fram.webp",
+  "hojd_m": 7.0,
+  "fot": [
+   538,
+   1445
+  ],
+  "px_per_m": 206.1,
+  "sittplatser": [
+   {
+    "x": 521,
+    "y": 5,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 917,
+    "y": 825,
+    "typ": "gren",
+    "lutning": -3
+   },
+   {
+    "x": 182,
+    "y": 841,
+    "typ": "gren",
+    "lutning": -15
+   },
+   {
+    "x": 626,
+    "y": 414,
+    "typ": "gren",
+    "lutning": -4
+   },
+   {
+    "x": 690,
+    "y": 1191,
+    "typ": "gren",
+    "lutning": 40
+   },
+   {
+    "x": 534,
+    "y": 757,
+    "typ": "gren",
+    "lutning": -18
+   },
+   {
+    "x": 516,
+    "y": 24,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 880,
+    "y": 1106,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 58,
+    "y": 827,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 851,
+    "y": 423,
+    "typ": "krona",
+    "lutning": 0
+   }
+  ]
+ },
+ "hagg": {
+  "art": "hagg",
+  "bak": "hagg_bak.webp",
+  "fram": "hagg_fram.webp",
+  "hojd_m": 6.0,
+  "fot": [
+   540,
+   1547
+  ],
+  "px_per_m": 257.5,
+  "sittplatser": [
+   {
+    "x": 556,
+    "y": 5,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 916,
+    "y": 1055,
+    "typ": "gren",
+    "lutning": 17
+   },
+   {
+    "x": 624,
+    "y": 270,
+    "typ": "gren",
+    "lutning": -19
+   },
+   {
+    "x": 232,
+    "y": 818,
+    "typ": "gren",
+    "lutning": 21
+   },
+   {
+    "x": 469,
+    "y": 1340,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 626,
+    "y": 786,
+    "typ": "gren",
+    "lutning": -32
+   },
+   {
+    "x": 420,
+    "y": 186,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 792,
+    "y": 1252,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 99,
+    "y": 855,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 957,
+    "y": 435,
+    "typ": "krona",
+    "lutning": 0
+   }
+  ]
+ },
+ "gran": {
+  "art": "gran",
+  "bak": "gran_bak.webp",
+  "fram": "gran_fram.webp",
+  "hojd_m": 22.0,
+  "fot": [
+   297,
+   1872
+  ],
+  "px_per_m": 85.0,
+  "sittplatser": [
+   {
+    "x": 303,
+    "y": 5,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 508,
+    "y": 606,
+    "typ": "gren",
+    "lutning": -24
+   },
+   {
+    "x": 224,
+    "y": 1606,
+    "typ": "gren",
+    "lutning": 35
+   },
+   {
+    "x": 314,
+    "y": 77,
+    "typ": "gren",
+    "lutning": -36
+   },
+   {
+    "x": 202,
+    "y": 1060,
+    "typ": "gren",
+    "lutning": 40
+   },
+   {
+    "x": 418,
+    "y": 1315,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 294,
+    "y": 151,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 184,
+    "y": 1365,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 250,
+    "y": 732,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 175,
+    "y": 519,
+    "typ": "krona",
+    "lutning": 0
+   }
+  ]
+ },
+ "tall": {
+  "art": "tall",
+  "bak": "tall_bak.webp",
+  "fram": "tall_fram.webp",
+  "hojd_m": 19.0,
+  "fot": [
+   369,
+   1833
+  ],
+  "px_per_m": 96.4,
+  "sittplatser": [
+   {
+    "x": 390,
+    "y": 5,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 108,
+    "y": 408,
+    "typ": "gren",
+    "lutning": 24
+   },
+   {
+    "x": 349,
+    "y": 1289,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 560,
+    "y": 691,
+    "typ": "gren",
+    "lutning": -38
+   },
+   {
+    "x": 438,
+    "y": 151,
+    "typ": "gren",
+    "lutning": -11
+   },
+   {
+    "x": 261,
+    "y": 676,
+    "typ": "gren",
+    "lutning": 38
+   },
+   {
+    "x": 302,
+    "y": 118,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 547,
+    "y": 311,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 591,
+    "y": 433,
+    "typ": "krona",
+    "lutning": 0
+   },
+   {
+    "x": 233,
+    "y": 709,
+    "typ": "krona",
+    "lutning": 0
+   }
+  ]
+ },
+ "buske_1": {
+  "art": "buske",
+  "bak": "buske_1_bak.webp",
+  "fram": null,
+  "hojd_m": 2.5,
+  "fot": [
+   376,
+   1137
+  ],
+  "px_per_m": 454.0,
+  "sittplatser": [
+   {
+    "x": 316,
+    "y": 38,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 415,
+    "y": 115,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 549,
+    "y": 127,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 655,
+    "y": 240,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 47,
+    "y": 320,
+    "typ": "gren",
+    "lutning": 0
+   }
+  ]
+ },
+ "buske_2": {
+  "art": "buske",
+  "bak": "buske_2_bak.webp",
+  "fram": null,
+  "hojd_m": 2.0,
+  "fot": [
+   421,
+   1130
+  ],
+  "px_per_m": 564.0,
+  "sittplatser": [
+   {
+    "x": 266,
+    "y": 14,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 387,
+    "y": 145,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 653,
+    "y": 182,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 834,
+    "y": 512,
+    "typ": "gren",
+    "lutning": 0
+   },
+   {
+    "x": 169,
+    "y": 708,
+    "typ": "gren",
+    "lutning": 0
+   }
+  ]
+ },
+ "vass": {
+  "art": "vass",
+  "bak": "vass_bak.webp",
+  "fram": null,
+  "hojd_m": 2.5,
+  "fot": [
+   342,
+   1187
+  ],
+  "px_per_m": 474.0,
+  "sittplatser": [
+   {
+    "x": 85,
+    "y": 319,
+    "typ": "vass",
+    "lutning": 90
+   },
+   {
+    "x": 398,
+    "y": 177,
+    "typ": "vass",
+    "lutning": 90
+   },
+   {
+    "x": 604,
+    "y": 378,
+    "typ": "vass",
+    "lutning": 90
+   },
+   {
+    "x": 297,
+    "y": 466,
+    "typ": "vass",
+    "lutning": 90
+   },
+   {
+    "x": 457,
+    "y": 513,
+    "typ": "vass",
+    "lutning": 90
+   }
+  ]
+ },
+ "sten": {
+  "art": "sten",
+  "bak": "sten_bak.webp",
+  "fram": null,
+  "hojd_m": 1.0,
+  "fot": [
+   682,
+   700
+  ],
+  "px_per_m": 698.0,
+  "sittplatser": [
+   {
+    "x": 560,
+    "y": 12,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 300,
+    "y": 337,
+    "typ": "topp",
+    "lutning": 0
+   },
+   {
+    "x": 1050,
+    "y": 290,
+    "typ": "topp",
+    "lutning": 0
+   }
+  ]
+ }
+}

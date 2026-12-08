@@ -1,0 +1,53 @@
+{
+ "size": 256,
+ "cols": 8,
+ "fps": 12.0,
+ "clips": {
+  "flaxa": 61,
+  "fodosok": 61,
+  "klattra": 61,
+  "landa": 37,
+  "lyft": 37,
+  "rufsa": 37,
+  "titta": 61,
+  "vila": 61,
+  "hacka": 3
+ },
+ "feet": 0.912,
+ "poses": {
+  "hacka": {
+   "back": 0,
+   "mid": 1,
+   "hit": 2
+  }
+ },
+ "seq": {
+  "hacka": [
+   0,
+   2,
+   1,
+   2,
+   0,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   1,
+   2,
+   0,
+   0,
+   0
+  ]
+ },
+ "hits": {
+  "hacka": [
+   2
+  ]
+ }
+}

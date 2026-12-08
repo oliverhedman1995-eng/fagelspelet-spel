@@ -1,0 +1,1041 @@
+{
+ "ppm": 96,
+ "note": "src/fx/fy/h match SPRITES in js/karta.js. foot = px where the object meets the ground (Y-sort + grid cell). size_m = natural width x height in metres. blocks = trunk/base cell blocks walking; crown never blocks. sway_y = px row above which the crown may sway (trees).",
+ "sprites": {
+  "al_1": {
+   "src": "assets/karta/al_1.webp",
+   "fx": 0.513,
+   "fy": 0.974,
+   "h": 3.97,
+   "blocks": true,
+   "kind": "al",
+   "w": 341,
+   "hpx": 381,
+   "foot": [
+    175,
+    371
+   ],
+   "size_m": [
+    3.55,
+    3.97
+   ],
+   "sway_y": 284
+  },
+  "al_2": {
+   "src": "assets/karta/al_2.webp",
+   "fx": 0.498,
+   "fy": 0.977,
+   "h": 4.56,
+   "blocks": true,
+   "kind": "al",
+   "w": 249,
+   "hpx": 438,
+   "foot": [
+    124,
+    428
+   ],
+   "size_m": [
+    2.59,
+    4.56
+   ],
+   "sway_y": 313
+  },
+  "al_3": {
+   "src": "assets/karta/al_3.webp",
+   "fx": 0.463,
+   "fy": 0.971,
+   "h": 3.57,
+   "blocks": true,
+   "kind": "al",
+   "w": 335,
+   "hpx": 343,
+   "foot": [
+    155,
+    333
+   ],
+   "size_m": [
+    3.49,
+    3.57
+   ],
+   "sway_y": 257
+  },
+  "al_4": {
+   "src": "assets/karta/al_4.webp",
+   "fx": 0.543,
+   "fy": 0.975,
+   "h": 4.25,
+   "blocks": true,
+   "kind": "al",
+   "w": 254,
+   "hpx": 408,
+   "foot": [
+    138,
+    398
+   ],
+   "size_m": [
+    2.65,
+    4.25
+   ],
+   "sway_y": 279
+  },
+  "al_5": {
+   "src": "assets/karta/al_5.webp",
+   "fx": 0.503,
+   "fy": 0.974,
+   "h": 4.07,
+   "blocks": true,
+   "kind": "al",
+   "w": 320,
+   "hpx": 391,
+   "foot": [
+    161,
+    381
+   ],
+   "size_m": [
+    3.33,
+    4.07
+   ],
+   "sway_y": 312
+  },
+  "al_6": {
+   "src": "assets/karta/al_6.webp",
+   "fx": 0.492,
+   "fy": 0.973,
+   "h": 3.83,
+   "blocks": true,
+   "kind": "al",
+   "w": 256,
+   "hpx": 368,
+   "foot": [
+    126,
+    358
+   ],
+   "size_m": [
+    2.67,
+    3.83
+   ],
+   "sway_y": 258
+  },
+  "bjork_1": {
+   "src": "assets/karta/bjork_1.webp",
+   "fx": 0.527,
+   "fy": 0.976,
+   "h": 3.86,
+   "blocks": true,
+   "kind": "bjork",
+   "w": 167,
+   "hpx": 371,
+   "foot": [
+    88,
+    362
+   ],
+   "size_m": [
+    1.74,
+    3.86
+   ],
+   "sway_y": 263
+  },
+  "bjork_2": {
+   "src": "assets/karta/bjork_2.webp",
+   "fx": 0.466,
+   "fy": 0.974,
+   "h": 3.62,
+   "blocks": true,
+   "kind": "bjork",
+   "w": 277,
+   "hpx": 348,
+   "foot": [
+    129,
+    339
+   ],
+   "size_m": [
+    2.89,
+    3.62
+   ],
+   "sway_y": 256
+  },
+  "bjork_3": {
+   "src": "assets/karta/bjork_3.webp",
+   "fx": 0.275,
+   "fy": 0.972,
+   "h": 3.33,
+   "blocks": true,
+   "kind": "bjork",
+   "w": 236,
+   "hpx": 320,
+   "foot": [
+    65,
+    311
+   ],
+   "size_m": [
+    2.46,
+    3.33
+   ],
+   "sway_y": 221
+  },
+  "bjork_4": {
+   "src": "assets/karta/bjork_4.webp",
+   "fx": 0.507,
+   "fy": 0.973,
+   "h": 3.5,
+   "blocks": true,
+   "kind": "bjork",
+   "w": 292,
+   "hpx": 336,
+   "foot": [
+    148,
+    327
+   ],
+   "size_m": [
+    3.04,
+    3.5
+   ],
+   "sway_y": 263
+  },
+  "bjork_5": {
+   "src": "assets/karta/bjork_5.webp",
+   "fx": 0.509,
+   "fy": 0.975,
+   "h": 3.75,
+   "blocks": true,
+   "kind": "bjork",
+   "w": 159,
+   "hpx": 360,
+   "foot": [
+    81,
+    351
+   ],
+   "size_m": [
+    1.66,
+    3.75
+   ],
+   "sway_y": 253
+  },
+  "bjork_6": {
+   "src": "assets/karta/bjork_6.webp",
+   "fx": 0.5,
+   "fy": 0.972,
+   "h": 3.38,
+   "blocks": true,
+   "kind": "bjork",
+   "w": 244,
+   "hpx": 324,
+   "foot": [
+    122,
+    315
+   ],
+   "size_m": [
+    2.54,
+    3.38
+   ],
+   "sway_y": 231
+  },
+  "salg_1": {
+   "src": "assets/karta/salg_1.webp",
+   "fx": 0.495,
+   "fy": 0.974,
+   "h": 3.21,
+   "blocks": true,
+   "kind": "salg",
+   "w": 281,
+   "hpx": 308,
+   "foot": [
+    139,
+    300
+   ],
+   "size_m": [
+    2.93,
+    3.21
+   ],
+   "sway_y": 239
+  },
+  "salg_2": {
+   "src": "assets/karta/salg_2.webp",
+   "fx": 0.472,
+   "fy": 0.977,
+   "h": 3.66,
+   "blocks": true,
+   "kind": "salg",
+   "w": 199,
+   "hpx": 351,
+   "foot": [
+    94,
+    343
+   ],
+   "size_m": [
+    2.07,
+    3.66
+   ],
+   "sway_y": 266
+  },
+  "salg_3": {
+   "src": "assets/karta/salg_3.webp",
+   "fx": 0.49,
+   "fy": 0.968,
+   "h": 2.91,
+   "blocks": true,
+   "kind": "salg",
+   "w": 288,
+   "hpx": 279,
+   "foot": [
+    141,
+    270
+   ],
+   "size_m": [
+    3.0,
+    2.91
+   ],
+   "sway_y": 230
+  },
+  "salg_4": {
+   "src": "assets/karta/salg_4.webp",
+   "fx": 0.555,
+   "fy": 0.974,
+   "h": 3.55,
+   "blocks": true,
+   "kind": "salg",
+   "w": 227,
+   "hpx": 341,
+   "foot": [
+    126,
+    332
+   ],
+   "size_m": [
+    2.36,
+    3.55
+   ],
+   "sway_y": 257
+  },
+  "salg_5": {
+   "src": "assets/karta/salg_5.webp",
+   "fx": 0.504,
+   "fy": 0.976,
+   "h": 3.52,
+   "blocks": true,
+   "kind": "salg",
+   "w": 272,
+   "hpx": 338,
+   "foot": [
+    137,
+    330
+   ],
+   "size_m": [
+    2.83,
+    3.52
+   ],
+   "sway_y": 278
+  },
+  "salg_6": {
+   "src": "assets/karta/salg_6.webp",
+   "fx": 0.476,
+   "fy": 0.974,
+   "h": 3.2,
+   "blocks": true,
+   "kind": "salg",
+   "w": 210,
+   "hpx": 307,
+   "foot": [
+    100,
+    299
+   ],
+   "size_m": [
+    2.19,
+    3.2
+   ],
+   "sway_y": 229
+  },
+  "gran_1": {
+   "src": "assets/karta/gran_1.webp",
+   "fx": 0.497,
+   "fy": 0.975,
+   "h": 3.79,
+   "blocks": true,
+   "kind": "gran",
+   "w": 195,
+   "hpx": 364,
+   "foot": [
+    97,
+    355
+   ],
+   "size_m": [
+    2.03,
+    3.79
+   ],
+   "sway_y": 319
+  },
+  "gran_2": {
+   "src": "assets/karta/gran_2.webp",
+   "fx": 0.5,
+   "fy": 0.978,
+   "h": 4.29,
+   "blocks": true,
+   "kind": "gran",
+   "w": 254,
+   "hpx": 412,
+   "foot": [
+    127,
+    403
+   ],
+   "size_m": [
+    2.65,
+    4.29
+   ],
+   "sway_y": 373
+  },
+  "gran_3": {
+   "src": "assets/karta/gran_3.webp",
+   "fx": 0.491,
+   "fy": 0.97,
+   "h": 3.1,
+   "blocks": true,
+   "kind": "gran",
+   "w": 226,
+   "hpx": 298,
+   "foot": [
+    111,
+    289
+   ],
+   "size_m": [
+    2.35,
+    3.1
+   ],
+   "sway_y": 261
+  },
+  "gran_4": {
+   "src": "assets/karta/gran_4.webp",
+   "fx": 0.503,
+   "fy": 0.977,
+   "h": 4.01,
+   "blocks": true,
+   "kind": "gran",
+   "w": 177,
+   "hpx": 385,
+   "foot": [
+    89,
+    376
+   ],
+   "size_m": [
+    1.84,
+    4.01
+   ],
+   "sway_y": 343
+  },
+  "gran_5": {
+   "src": "assets/karta/gran_5.webp",
+   "fx": 0.504,
+   "fy": 0.972,
+   "h": 3.32,
+   "blocks": true,
+   "kind": "gran",
+   "w": 236,
+   "hpx": 319,
+   "foot": [
+    119,
+    310
+   ],
+   "size_m": [
+    2.46,
+    3.32
+   ],
+   "sway_y": 277
+  },
+  "gran_6": {
+   "src": "assets/karta/gran_6.webp",
+   "fx": 0.483,
+   "fy": 0.975,
+   "h": 3.75,
+   "blocks": true,
+   "kind": "gran",
+   "w": 234,
+   "hpx": 360,
+   "foot": [
+    113,
+    351
+   ],
+   "size_m": [
+    2.44,
+    3.75
+   ],
+   "sway_y": 321
+  },
+  "tall_1": {
+   "src": "assets/karta/tall_1.webp",
+   "fx": 0.529,
+   "fy": 0.977,
+   "h": 5.02,
+   "blocks": true,
+   "kind": "tall",
+   "w": 280,
+   "hpx": 482,
+   "foot": [
+    148,
+    471
+   ],
+   "size_m": [
+    2.92,
+    5.02
+   ],
+   "sway_y": 198
+  },
+  "tall_2": {
+   "src": "assets/karta/tall_2.webp",
+   "fx": 0.496,
+   "fy": 0.977,
+   "h": 5.06,
+   "blocks": true,
+   "kind": "tall",
+   "w": 254,
+   "hpx": 486,
+   "foot": [
+    126,
+    475
+   ],
+   "size_m": [
+    2.65,
+    5.06
+   ],
+   "sway_y": 158
+  },
+  "tall_3": {
+   "src": "assets/karta/tall_3.webp",
+   "fx": 0.359,
+   "fy": 0.975,
+   "h": 4.61,
+   "blocks": true,
+   "kind": "tall",
+   "w": 306,
+   "hpx": 443,
+   "foot": [
+    110,
+    432
+   ],
+   "size_m": [
+    3.19,
+    4.61
+   ],
+   "sway_y": 193
+  },
+  "tall_4": {
+   "src": "assets/karta/tall_4.webp",
+   "fx": 0.51,
+   "fy": 0.978,
+   "h": 5.22,
+   "blocks": true,
+   "kind": "tall",
+   "w": 296,
+   "hpx": 501,
+   "foot": [
+    151,
+    490
+   ],
+   "size_m": [
+    3.08,
+    5.22
+   ],
+   "sway_y": 197
+  },
+  "tall_5": {
+   "src": "assets/karta/tall_5.webp",
+   "fx": 0.471,
+   "fy": 0.978,
+   "h": 5.14,
+   "blocks": true,
+   "kind": "tall",
+   "w": 280,
+   "hpx": 493,
+   "foot": [
+    132,
+    482
+   ],
+   "size_m": [
+    2.92,
+    5.14
+   ],
+   "sway_y": 182
+  },
+  "tall_6": {
+   "src": "assets/karta/tall_6.webp",
+   "fx": 0.437,
+   "fy": 0.978,
+   "h": 5.12,
+   "blocks": true,
+   "kind": "tall",
+   "w": 318,
+   "hpx": 492,
+   "foot": [
+    139,
+    481
+   ],
+   "size_m": [
+    3.31,
+    5.12
+   ],
+   "sway_y": 180
+  },
+  "vide_1": {
+   "src": "assets/karta/vide_1.webp",
+   "fx": 0.497,
+   "fy": 0.967,
+   "h": 1.91,
+   "blocks": true,
+   "kind": "vide",
+   "w": 153,
+   "hpx": 183,
+   "foot": [
+    76,
+    177
+   ],
+   "size_m": [
+    1.59,
+    1.91
+   ]
+  },
+  "hagg_1": {
+   "src": "assets/karta/hagg_1.webp",
+   "fx": 0.5,
+   "fy": 0.968,
+   "h": 1.98,
+   "blocks": true,
+   "kind": "hagg",
+   "w": 176,
+   "hpx": 190,
+   "foot": [
+    88,
+    184
+   ],
+   "size_m": [
+    1.83,
+    1.98
+   ]
+  },
+  "stubbe_1": {
+   "src": "assets/karta/stubbe_1.webp",
+   "fx": 0.5,
+   "fy": 0.954,
+   "h": 0.68,
+   "blocks": true,
+   "kind": "stubbe",
+   "w": 66,
+   "hpx": 65,
+   "foot": [
+    33,
+    62
+   ],
+   "size_m": [
+    0.69,
+    0.68
+   ]
+  },
+  "hagg_2": {
+   "src": "assets/karta/hagg_2.webp",
+   "fx": 0.5,
+   "fy": 0.968,
+   "h": 1.93,
+   "blocks": true,
+   "kind": "hagg",
+   "w": 170,
+   "hpx": 185,
+   "foot": [
+    85,
+    179
+   ],
+   "size_m": [
+    1.77,
+    1.93
+   ]
+  },
+  "stubbe_2": {
+   "src": "assets/karta/stubbe_2.webp",
+   "fx": 0.5,
+   "fy": 0.957,
+   "h": 0.73,
+   "blocks": true,
+   "kind": "stubbe",
+   "w": 68,
+   "hpx": 70,
+   "foot": [
+    34,
+    67
+   ],
+   "size_m": [
+    0.71,
+    0.73
+   ]
+  },
+  "vide_2": {
+   "src": "assets/karta/vide_2.webp",
+   "fx": 0.5,
+   "fy": 0.968,
+   "h": 1.97,
+   "blocks": true,
+   "kind": "vide",
+   "w": 154,
+   "hpx": 189,
+   "foot": [
+    77,
+    183
+   ],
+   "size_m": [
+    1.6,
+    1.97
+   ]
+  },
+  "vass_1": {
+   "src": "assets/karta/vass_1.webp",
+   "fx": 0.495,
+   "fy": 0.963,
+   "h": 1.42,
+   "blocks": false,
+   "kind": "vass",
+   "w": 103,
+   "hpx": 136,
+   "foot": [
+    51,
+    131
+   ],
+   "size_m": [
+    1.07,
+    1.42
+   ],
+   "shared_jakt": true
+  },
+  "kaveldun_1": {
+   "src": "assets/karta/kaveldun_1.webp",
+   "fx": 0.512,
+   "fy": 0.962,
+   "h": 1.1,
+   "blocks": false,
+   "kind": "kaveldun",
+   "w": 86,
+   "hpx": 106,
+   "foot": [
+    44,
+    102
+   ],
+   "size_m": [
+    0.9,
+    1.1
+   ],
+   "shared_jakt": true
+  },
+  "vass_2": {
+   "src": "assets/karta/vass_2.webp",
+   "fx": 0.475,
+   "fy": 0.958,
+   "h": 1.23,
+   "blocks": false,
+   "kind": "vass",
+   "w": 80,
+   "hpx": 118,
+   "foot": [
+    38,
+    113
+   ],
+   "size_m": [
+    0.83,
+    1.23
+   ],
+   "shared_jakt": true
+  },
+  "kaveldun_2": {
+   "src": "assets/karta/kaveldun_2.webp",
+   "fx": 0.402,
+   "fy": 0.955,
+   "h": 1.15,
+   "blocks": false,
+   "kind": "kaveldun",
+   "w": 97,
+   "hpx": 110,
+   "foot": [
+    39,
+    105
+   ],
+   "size_m": [
+    1.01,
+    1.15
+   ],
+   "shared_jakt": true
+  },
+  "stenar_1": {
+   "src": "assets/karta/stenar_1.webp",
+   "fx": 0.657,
+   "fy": 0.918,
+   "h": 0.51,
+   "blocks": false,
+   "kind": "stenar",
+   "w": 67,
+   "hpx": 49,
+   "foot": [
+    44,
+    45
+   ],
+   "size_m": [
+    0.7,
+    0.51
+   ],
+   "shared_jakt": true
+  },
+  "sten_1": {
+   "src": "assets/karta/sten_1.webp",
+   "fx": 0.479,
+   "fy": 0.932,
+   "h": 0.77,
+   "blocks": true,
+   "kind": "sten",
+   "w": 96,
+   "hpx": 74,
+   "foot": [
+    46,
+    69
+   ],
+   "size_m": [
+    1.0,
+    0.77
+   ],
+   "shared_jakt": true
+  },
+  "sten_stor_1": {
+   "src": "assets/karta/sten_stor_1.webp",
+   "fx": 0.468,
+   "fy": 0.957,
+   "h": 1.45,
+   "blocks": true,
+   "kind": "sten_stor",
+   "w": 154,
+   "hpx": 139,
+   "foot": [
+    72,
+    133
+   ],
+   "size_m": [
+    1.6,
+    1.45
+   ],
+   "shared_jakt": true
+  },
+  "starrtuva_1": {
+   "src": "assets/karta/starrtuva_1.webp",
+   "fx": 0.491,
+   "fy": 0.955,
+   "h": 0.69,
+   "blocks": false,
+   "kind": "starrtuva",
+   "w": 57,
+   "hpx": 66,
+   "foot": [
+    28,
+    63
+   ],
+   "size_m": [
+    0.59,
+    0.69
+   ]
+  },
+  "starrtuva_2": {
+   "src": "assets/karta/starrtuva_2.webp",
+   "fx": 0.5,
+   "fy": 0.958,
+   "h": 0.74,
+   "blocks": false,
+   "kind": "starrtuva",
+   "w": 58,
+   "hpx": 71,
+   "foot": [
+    29,
+    68
+   ],
+   "size_m": [
+    0.6,
+    0.74
+   ]
+  },
+  "spang_ns_1": {
+   "src": "assets/karta/spang_ns_1.webp",
+   "fx": 0.5,
+   "fy": 0.974,
+   "h": 3.59,
+   "blocks": false,
+   "kind": "spang_ns",
+   "w": 144,
+   "hpx": 345,
+   "foot": [
+    72,
+    336
+   ],
+   "size_m": [
+    1.5,
+    3.59
+   ],
+   "ground": true
+  },
+  "spang_ow_1": {
+   "src": "assets/karta/spang_ow_1.webp",
+   "fx": 0.5,
+   "fy": 0.937,
+   "h": 1.16,
+   "blocks": false,
+   "kind": "spang_ow",
+   "w": 288,
+   "hpx": 111,
+   "foot": [
+    144,
+    104
+   ],
+   "size_m": [
+    3.0,
+    1.16
+   ],
+   "ground": true
+  },
+  "spang_horn_1": {
+   "src": "assets/karta/spang_horn_1.webp",
+   "fx": 0.5,
+   "fy": 0.97,
+   "h": 2.75,
+   "blocks": false,
+   "kind": "spang_horn",
+   "w": 288,
+   "hpx": 264,
+   "foot": [
+    144,
+    256
+   ],
+   "size_m": [
+    3.0,
+    2.75
+   ],
+   "ground": true
+  },
+  "hangbro_1": {
+   "src": "assets/karta/hangbro_1.webp",
+   "fx": 0.5,
+   "fy": 0.951,
+   "h": 1.93,
+   "blocks": false,
+   "kind": "hangbro",
+   "w": 384,
+   "hpx": 185,
+   "foot": [
+    192,
+    176
+   ],
+   "size_m": [
+    4.0,
+    1.93
+   ],
+   "ground": true
+  },
+  "fageltorn_1": {
+   "src": "assets/karta/fageltorn_1.webp",
+   "fx": 0.5,
+   "fy": 0.976,
+   "h": 3.92,
+   "blocks": true,
+   "kind": "fageltorn",
+   "w": 288,
+   "hpx": 376,
+   "foot": [
+    144,
+    367
+   ],
+   "size_m": [
+    3.0,
+    3.92
+   ]
+  },
+  "gomsle_1": {
+   "src": "assets/karta/gomsle_1.webp",
+   "fx": 0.5,
+   "fy": 0.971,
+   "h": 2.88,
+   "blocks": true,
+   "kind": "gomsle",
+   "w": 288,
+   "hpx": 276,
+   "foot": [
+    144,
+    268
+   ],
+   "size_m": [
+    3.0,
+    2.88
+   ]
+  },
+  "skylt_info_1": {
+   "src": "assets/karta/skylt_info_1.webp",
+   "fx": 0.5,
+   "fy": 0.975,
+   "h": 1.66,
+   "blocks": true,
+   "kind": "skylt_info",
+   "w": 134,
+   "hpx": 159,
+   "foot": [
+    67,
+    155
+   ],
+   "size_m": [
+    1.4,
+    1.66
+   ]
+  },
+  "skylt_p_1": {
+   "src": "assets/karta/skylt_p_1.webp",
+   "fx": 0.5,
+   "fy": 0.964,
+   "h": 0.88,
+   "blocks": true,
+   "kind": "skylt_p",
+   "w": 38,
+   "hpx": 84,
+   "foot": [
+    19,
+    81
+   ],
+   "size_m": [
+    0.4,
+    0.88
+   ]
+  },
+  "skylt_vag_1": {
+   "src": "assets/karta/skylt_vag_1.webp",
+   "fx": 0.494,
+   "fy": 0.976,
+   "h": 1.3,
+   "blocks": true,
+   "kind": "skylt_vag",
+   "w": 77,
+   "hpx": 125,
+   "foot": [
+    38,
+    122
+   ],
+   "size_m": [
+    0.8,
+    1.3
+   ]
+  }
+ },
+ "ground": {
+  "SKOG": {
+   "src": "assets/karta/mark_skogsmark.webp",
+   "m": 6
+  },
+  "ANG": {
+   "src": "assets/karta/mark_ang.webp",
+   "m": 6
+  },
+  "VASS": {
+   "src": "assets/karta/mark_starr.webp",
+   "m": 5
+  },
+  "VATTEN": {
+   "src": "assets/karta/mark_vatten.webp",
+   "m": 10
+  },
+  "STEN": {
+   "src": "assets/karta/mark_sten.webp",
+   "m": 4
+  }
+ }
+}
